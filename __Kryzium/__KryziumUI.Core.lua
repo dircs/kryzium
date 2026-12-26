@@ -33,15 +33,16 @@ function Core:MakeWindow(Values)
     local Designer=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.Designer.lua')()
     local Constants=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.DesignerConstants.lua')();
     local RobloxFolder=Make('Folder',{
-        Name='RobloxFolder'
+        Name='RobloxFolder',
+        Parent=CoreGui
     });
-    RobloxFolder.Parent=CoreGui
+    Designer.Parent=RobloxFolder;
     local Parents={
         [1]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.DesignerConstants'});
         [2]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.EventSigners'});
         [3]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.FunctionsLoad'});
     }
-
+    Constants.Parent=Parents[1]
     function Window.NewTab(V1)
         assert(type(V1)=='table','Window.NewTab() promise error: Generic reason. Make sure you use NewTab({...}) to define the properties')
         local NewTab={}
