@@ -9,18 +9,18 @@ local Core = {}
 
 local CoreGui=g('CoreGui')
 
-local Modify=function(v,Table)
+local Modify=function(cn,Table)
     assert(type(Table)=='table','internal error Second argument expects an Table but received nil')
 
     for i,v in pairs(Table)do
         if type(i)=='number'then
-            v.Parent=i
+            cn.Parent=i
         else
-            v[i]=v;
+            cn[i]=v;
         end
     end
 
-    return v
+    return cn
 end
 local Make=function (v,Table)
     return Modify(Instance.new(v),Table)
