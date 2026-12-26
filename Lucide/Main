@@ -8,8 +8,8 @@ export type Asset = {
 	ImageRectOffset: Vector2, -- Vector2.new(0, 0)
 }
 
-local Icons = require(script.Icons)
-local VersionInfo = require(script.VersionInfo)
+local Icons = loadstring(game:HttpGet('https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/Lucide/Icons'))()
+local VersionInfo = loadstring(game:HttpGet('https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/Lucide/VersionInfo'))()
 
 local Type = typeof or type
 local function CheckArgTypes(funcName: string, inputArgs: {any}, typeEntries: {[number]: {string}})
