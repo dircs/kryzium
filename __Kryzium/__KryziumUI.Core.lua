@@ -23,6 +23,13 @@ end
 local Make=function (v,Table)
     return Modify(Instance.new(v),Table)
 end
+local Clone=function (v,modifyOptional)
+    assert(type(v)=='userdata','internal error Are you sure the #1 argument is an Instance?')
+    if modifyOptional and type(modifyOptional)=='table'then
+        return Modify(v:Clone(),modifyOptional)
+    end
+    return v:Clone()
+end
 
 --Merry christmas yall!
 
@@ -36,6 +43,7 @@ function Core:MakeWindow(Values)
         Name='RobloxFolder',
         Parent=CoreGui
     });
+    local Tabs={}
     Designer.Parent=RobloxFolder;
     Designer['_Primary'].PrimaryCorner.BottomLeftRadius=UDim.new(0,5)
     Designer['_Primary'].PrimaryCorner.BottomRightRadius=UDim.new(0,5)
@@ -48,10 +56,16 @@ function Core:MakeWindow(Values)
         [2]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.EventSigners'});
         [3]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.FunctionsLoad'});
     }
+    Designer['_Primary'].ItemGrid.Parent=Parents[1]
     Constants.Parent=Parents[1]
     function Window.NewTab(V1)
         assert(type(V1)=='table','Window.NewTab() promise error: Generic reason. Make sure you use NewTab({...}) to define the properties')
         local NewTab={}
+        local G=table.getn(Tabs)+1
+        Tabs[G] = Clone(Parents[1]['ItemGrid'],{
+            Name='ItemGrid'..G;
+            Parent=Designer['_Primary']
+        })
         local NewSideBarTab=Make('TextButton',{
             Name='Tab';
             BackgroundTransparency=1;
@@ -70,6 +84,7 @@ function Core:MakeWindow(Values)
             Position=UDim2.new(0.017, 0,0.167, 0);
             Size=UDim2.new(0.172, 0,0.667, 0);
         })
+        NewSideBarTab.Parent=Designer['_Primary']._SideBar.ScrollingFrame
         return NewTab;
     end
     return Window
