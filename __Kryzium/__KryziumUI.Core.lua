@@ -40,9 +40,9 @@ function Core:MakeWindow(Values)
     Designer['_Primary'].PrimaryCorner.BottomLeftRadius=UDim.new(0,5)
     Designer['_Primary'].PrimaryCorner.BottomRightRadius=UDim.new(0,5)
     Designer['_Header'].Frame.HeaderCorner.BottomLeftRadius=UDim.new(0,0)
-    Designer['_Header'].Frame.HeaderCorner.BottomRightRadius=UDim.new(0,0)
-    Designer['_Header'].Frame.HeaderInner.HeaderCornerInner.BottomLeftRadius=UDim.new(0,0)
-    Designer['_Header'].Frame.HeaderInner.HeaderCornerInner.BottomRightRadius=UDim.new(0,0)
+    Designer['_Primary']['_Header'].Frame.HeaderCorner.BottomRightRadius=UDim.new(0,0)
+    Designer['_Primary']['_Header'].Frame.HeaderInner.HeaderCornerInner.BottomLeftRadius=UDim.new(0,0)
+    Designer['_Primary']['_Header'].Frame.HeaderInner.HeaderCornerInner.BottomRightRadius=UDim.new(0,0)
     local Parents={
         [1]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.DesignerConstants'});
         [2]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.EventSigners'});
