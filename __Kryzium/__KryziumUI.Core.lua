@@ -1,4 +1,3 @@
---update
 local table=table;
 local getn=table.getn
 local loadstring=loadstring
