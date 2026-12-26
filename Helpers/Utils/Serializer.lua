@@ -29,7 +29,7 @@ local PROPRIEDADES = {
 		"ImageRectOffset", "ImageRectSize", "AutoButtonColor" } },
 	{ "ScrollingFrame", { "CanvasSize", "AutomaticCanvasSize", "ScrollBarThickness", "ScrollBarImageColor3",
 		"ScrollingDirection", "ScrollingEnabled" } },
-	{ "UICorner", { "CornerRadius", "BottomLeftRadius", "BottomRightRadius", "TopLeftRadius", "TopRightRadius" } },
+	{ "UICorner", { "CornerRadius", "TopLeftRadius", "TopRightRadius", "BottomLeftRadius", "BottomRightRadius" } },
 	{ "UIStroke", { "Color", "Thickness", "Transparency", "ApplyStrokeMode", "LineJoinMode" } },
 	{ "UIPadding", { "PaddingTop", "PaddingBottom", "PaddingLeft", "PaddingRight" } },
 	{ "UIGradient", { "Color", "Transparency", "Rotation", "Offset" } },

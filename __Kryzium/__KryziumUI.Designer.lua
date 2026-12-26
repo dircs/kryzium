@@ -132,10 +132,10 @@ local Primary = {
 	UICorner1 = {
 		Name = "UICorner",
 		CornerRadius = UDim.new(0, 5),
-		BottomLeftRadius = UDim.new(0, 5),
-		BottomRightRadius = UDim.new(0, 5),
 		TopLeftRadius = UDim.new(0, 5),
 		TopRightRadius = UDim.new(0, 5),
+		BottomLeftRadius = UDim.new(0, 5),
+		BottomRightRadius = UDim.new(0, 5),
 		Parent = Root.Frame2,
 	},
 	ScrollingFrame1 = {
@@ -184,12 +184,12 @@ local Primary = {
 		Parent = Root.Frame2,
 	},
 	UICorner2 = {
-		Name = "UICorner",
+		Name = "PrimaryCorner",
 		CornerRadius = UDim.new(0, 0),
-		BottomLeftRadius = UDim.new(0, 5),
-		BottomRightRadius = UDim.new(0, 5),
 		TopLeftRadius = UDim.new(0, 0),
 		TopRightRadius = UDim.new(0, 0),
+		BottomLeftRadius = UDim.new(0, 5),
+		BottomRightRadius = UDim.new(0, 5),
 		Parent = Root.Frame1,
 	},
 	Frame3 = {
@@ -233,16 +233,16 @@ local Primary = {
 		Parent = Root.Frame3,
 	},
 	UICorner3 = {
-		Name = "UICorner",
+		Name = "HeaderCorner",
 		CornerRadius = UDim.new(0, 8),
-		BottomLeftRadius = UDim.new(0, 0),
-		BottomRightRadius = UDim.new(0, 0),
 		TopLeftRadius = UDim.new(0, 8),
 		TopRightRadius = UDim.new(0, 8),
+		BottomLeftRadius = UDim.new(0, 0),
+		BottomRightRadius = UDim.new(0, 0),
 		Parent = Root.Frame4,
 	},
 	Frame5 = {
-		Name = "Frame",
+		Name = "HeaderInner",
 		AnchorPoint = Vector2.new(0, 0),
 		AutomaticSize = Enum.AutomaticSize.None,
 		BackgroundColor3 = Color3.fromRGB(20, 20, 20),
@@ -262,12 +262,12 @@ local Primary = {
 		Parent = Root.Frame4,
 	},
 	UICorner4 = {
-		Name = "UICorner",
+		Name = "HeaderCornerInner",
 		CornerRadius = UDim.new(0, 8),
-		BottomLeftRadius = UDim.new(0, 0),
-		BottomRightRadius = UDim.new(0, 0),
 		TopLeftRadius = UDim.new(0, 8),
 		TopRightRadius = UDim.new(0, 8),
+		BottomLeftRadius = UDim.new(0, 0),
+		BottomRightRadius = UDim.new(0, 0),
 		Parent = Root.Frame5,
 	},
 	TextLabel1 = {
@@ -642,10 +642,10 @@ local Primary = {
 	UICorner5 = {
 		Name = "UICorner",
 		CornerRadius = UDim.new(0, 3),
-		BottomLeftRadius = UDim.new(0, 3),
-		BottomRightRadius = UDim.new(0, 3),
 		TopLeftRadius = UDim.new(0, 3),
 		TopRightRadius = UDim.new(0, 3),
+		BottomLeftRadius = UDim.new(0, 3),
+		BottomRightRadius = UDim.new(0, 3),
 		Parent = Root.Frame7,
 	},
 	TextBox1 = {
@@ -1759,10 +1759,10 @@ local Primary = {
 	UICorner6 = {
 		Name = "UICorner",
 		CornerRadius = UDim.new(0, 5),
-		BottomLeftRadius = UDim.new(0, 5),
-		BottomRightRadius = UDim.new(0, 5),
 		TopLeftRadius = UDim.new(0, 5),
 		TopRightRadius = UDim.new(0, 5),
+		BottomLeftRadius = UDim.new(0, 5),
+		BottomRightRadius = UDim.new(0, 5),
 		Parent = Root.Frame11,
 	},
 	ImageLabel36 = {
