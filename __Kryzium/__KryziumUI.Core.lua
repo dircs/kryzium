@@ -7,6 +7,7 @@ local LucideRoblox=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dir
 local Core = {}
 
 local RobloxCoreGui=Game.CoreGui;
+print(RobloxCoreGui)
 
 local Modify=function(v,Table)
     assert(type(Table)=='table','internal error Second argument expects an Table but received nil')
