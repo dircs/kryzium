@@ -1,8 +1,6 @@
 local table=table;
 local getn=table.getn
 local loadstring=loadstring
-local game=game
-local Game=Game;
 
 local LucideRoblox=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/Lucide/Main')();
 
@@ -31,7 +29,7 @@ end
 
 function Core:MakeWindow(Values)
     assert(type(Values)=='table','First argument for MakeWindow expects a table for definition of its special properties')
-    
+    print('MakeWindow call')
     local Window={}
     local Designer=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.Designer.lua')()
     local Constants=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.DesignerConstants.lua')();
