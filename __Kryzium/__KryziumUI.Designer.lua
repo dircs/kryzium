@@ -1,97 +1,86 @@
-local Instance=Instance;
-local Font=Font
-local Vector2=Vector2
-local UDim2=UDim2
-local Enum=Enum
-local Color3=Color3
-local UDim=UDim
-local NumberSequence=NumberSequence;
-local ColorSequenceKeypoint=ColorSequenceKeypoint
-local ColorSequence=ColorSequence
-local NumberSequenceKeypoint=NumberSequenceKeypoint
-local Rect=Rect
-local v1 = {}
-v1.ScreenGui1 = Instance.new("ScreenGui")
-v1.Frame1 = Instance.new("Frame")
-v1.Frame2 = Instance.new("Frame")
-v1.UICorner1 = Instance.new("UICorner")
-v1.ScrollingFrame1 = Instance.new("ScrollingFrame")
-v1.UIGridLayout1 = Instance.new("UIGridLayout")
-v1.UIStroke1 = Instance.new("UIStroke")
-v1.UICorner2 = Instance.new("UICorner")
-v1.Frame3 = Instance.new("Frame")
-v1.Frame4 = Instance.new("Frame")
-v1.UICorner3 = Instance.new("UICorner")
-v1.Frame5 = Instance.new("Frame")
-v1.UICorner4 = Instance.new("UICorner")
-v1.TextLabel1 = Instance.new("TextLabel")
-v1.UIGradient1 = Instance.new("UIGradient")
-v1.ImageLabel1 = Instance.new("ImageLabel")
-v1.ImageLabel2 = Instance.new("ImageLabel")
-v1.ImageLabel3 = Instance.new("ImageLabel")
-v1.ImageLabel4 = Instance.new("ImageLabel")
-v1.ImageLabel5 = Instance.new("ImageLabel")
-v1.ImageLabel6 = Instance.new("ImageLabel")
-v1.ImageLabel7 = Instance.new("ImageLabel")
-v1.ImageLabel8 = Instance.new("ImageLabel")
-v1.ScrollingFrame2 = Instance.new("ScrollingFrame")
-v1.Frame6 = Instance.new("Frame")
-v1.UIGridLayout2 = Instance.new("UIGridLayout")
-v1.ImageButton1 = Instance.new("ImageButton")
-v1.Frame7 = Instance.new("Frame")
-v1.UICorner5 = Instance.new("UICorner")
-v1.TextBox1 = Instance.new("TextBox")
-v1.Frame8 = Instance.new("Frame")
-v1.UIGridLayout3 = Instance.new("UIGridLayout")
-v1.UIShadow1 = Instance.new("UIShadow")
-v1.ImageButton2 = Instance.new("ImageButton")
-v1.ImageLabel9 = Instance.new("ImageLabel")
-v1.TextLabel2 = Instance.new("TextLabel")
-v1.ScrollingFrame3 = Instance.new("ScrollingFrame")
-v1.UIGridLayout4 = Instance.new("UIGridLayout")
-v1.TextLabel3 = Instance.new("TextLabel")
-v1.TextLabel4 = Instance.new("TextLabel")
-v1.TextLabel5 = Instance.new("TextLabel")
-v1.UIShadow2 = Instance.new("UIShadow")
-v1.Frame9 = Instance.new("Frame")
-v1.Frame10 = Instance.new("Frame")
-v1.ImageLabel10 = Instance.new("ImageLabel")
-v1.ImageLabel11 = Instance.new("ImageLabel")
-v1.ImageLabel12 = Instance.new("ImageLabel")
-v1.ImageLabel13 = Instance.new("ImageLabel")
-v1.ImageLabel14 = Instance.new("ImageLabel")
-v1.ImageLabel15 = Instance.new("ImageLabel")
-v1.ImageLabel16 = Instance.new("ImageLabel")
-v1.ImageLabel17 = Instance.new("ImageLabel")
-v1.ImageLabel18 = Instance.new("ImageLabel")
-v1.ImageLabel19 = Instance.new("ImageLabel")
-v1.ImageLabel20 = Instance.new("ImageLabel")
-v1.ImageLabel21 = Instance.new("ImageLabel")
-v1.ImageLabel22 = Instance.new("ImageLabel")
-v1.ImageLabel23 = Instance.new("ImageLabel")
-v1.ImageLabel24 = Instance.new("ImageLabel")
-v1.ImageLabel25 = Instance.new("ImageLabel")
-v1.ImageLabel26 = Instance.new("ImageLabel")
-v1.ImageLabel27 = Instance.new("ImageLabel")
-v1.ImageLabel28 = Instance.new("ImageLabel")
-v1.ImageLabel29 = Instance.new("ImageLabel")
-v1.ImageLabel30 = Instance.new("ImageLabel")
-v1.ImageLabel31 = Instance.new("ImageLabel")
-v1.ImageLabel32 = Instance.new("ImageLabel")
-v1.ImageLabel33 = Instance.new("ImageLabel")
-v1.ImageLabel34 = Instance.new("ImageLabel")
-v1.ImageLabel35 = Instance.new("ImageLabel")
-v1.UIShadow3 = Instance.new("UIShadow")
-v1.Frame11 = Instance.new("Frame")
-v1.UICorner6 = Instance.new("UICorner")
-v1.ImageLabel36 = Instance.new("ImageLabel")
-v1.UIShadow4 = Instance.new("UIShadow")
-v1.TextLabel6 = Instance.new("TextLabel")
-v1.ScrollingFrame4 = Instance.new("ScrollingFrame")
-v1.UIGridLayout5 = Instance.new("UIGridLayout")
-v1.TextLabel7 = Instance.new("TextLabel")
+--@This script was automatically generated.
+local Root = {}
+Root.ScreenGui1 = Instance.new("ScreenGui")
+Root.Frame1 = Instance.new("Frame")
+Root.Frame2 = Instance.new("Frame")
+Root.UICorner1 = Instance.new("UICorner")
+Root.ScrollingFrame1 = Instance.new("ScrollingFrame")
+Root.UIGridLayout1 = Instance.new("UIGridLayout")
+Root.UIStroke1 = Instance.new("UIStroke")
+Root.UICorner2 = Instance.new("UICorner")
+Root.Frame3 = Instance.new("Frame")
+Root.Frame4 = Instance.new("Frame")
+Root.UICorner3 = Instance.new("UICorner")
+Root.Frame5 = Instance.new("Frame")
+Root.UICorner4 = Instance.new("UICorner")
+Root.TextLabel1 = Instance.new("TextLabel")
+Root.UIGradient1 = Instance.new("UIGradient")
+Root.ImageLabel1 = Instance.new("ImageLabel")
+Root.ImageLabel2 = Instance.new("ImageLabel")
+Root.ImageLabel3 = Instance.new("ImageLabel")
+Root.ImageLabel4 = Instance.new("ImageLabel")
+Root.ImageLabel5 = Instance.new("ImageLabel")
+Root.ImageLabel6 = Instance.new("ImageLabel")
+Root.ImageLabel7 = Instance.new("ImageLabel")
+Root.ImageLabel8 = Instance.new("ImageLabel")
+Root.ScrollingFrame2 = Instance.new("ScrollingFrame")
+Root.Frame6 = Instance.new("Frame")
+Root.UIGridLayout2 = Instance.new("UIGridLayout")
+Root.ImageButton1 = Instance.new("ImageButton")
+Root.Frame7 = Instance.new("Frame")
+Root.UICorner5 = Instance.new("UICorner")
+Root.TextBox1 = Instance.new("TextBox")
+Root.Frame8 = Instance.new("Frame")
+Root.UIGridLayout3 = Instance.new("UIGridLayout")
+Root.UIShadow1 = Instance.new("UIShadow")
+Root.ImageButton2 = Instance.new("ImageButton")
+Root.ImageLabel9 = Instance.new("ImageLabel")
+Root.TextLabel2 = Instance.new("TextLabel")
+Root.ScrollingFrame3 = Instance.new("ScrollingFrame")
+Root.UIGridLayout4 = Instance.new("UIGridLayout")
+Root.TextLabel3 = Instance.new("TextLabel")
+Root.TextLabel4 = Instance.new("TextLabel")
+Root.TextLabel5 = Instance.new("TextLabel")
+Root.UIShadow2 = Instance.new("UIShadow")
+Root.Frame9 = Instance.new("Frame")
+Root.Frame10 = Instance.new("Frame")
+Root.ImageLabel10 = Instance.new("ImageLabel")
+Root.ImageLabel11 = Instance.new("ImageLabel")
+Root.ImageLabel12 = Instance.new("ImageLabel")
+Root.ImageLabel13 = Instance.new("ImageLabel")
+Root.ImageLabel14 = Instance.new("ImageLabel")
+Root.ImageLabel15 = Instance.new("ImageLabel")
+Root.ImageLabel16 = Instance.new("ImageLabel")
+Root.ImageLabel17 = Instance.new("ImageLabel")
+Root.ImageLabel18 = Instance.new("ImageLabel")
+Root.ImageLabel19 = Instance.new("ImageLabel")
+Root.ImageLabel20 = Instance.new("ImageLabel")
+Root.ImageLabel21 = Instance.new("ImageLabel")
+Root.ImageLabel22 = Instance.new("ImageLabel")
+Root.ImageLabel23 = Instance.new("ImageLabel")
+Root.ImageLabel24 = Instance.new("ImageLabel")
+Root.ImageLabel25 = Instance.new("ImageLabel")
+Root.ImageLabel26 = Instance.new("ImageLabel")
+Root.ImageLabel27 = Instance.new("ImageLabel")
+Root.ImageLabel28 = Instance.new("ImageLabel")
+Root.ImageLabel29 = Instance.new("ImageLabel")
+Root.ImageLabel30 = Instance.new("ImageLabel")
+Root.ImageLabel31 = Instance.new("ImageLabel")
+Root.ImageLabel32 = Instance.new("ImageLabel")
+Root.ImageLabel33 = Instance.new("ImageLabel")
+Root.ImageLabel34 = Instance.new("ImageLabel")
+Root.ImageLabel35 = Instance.new("ImageLabel")
+Root.UIShadow3 = Instance.new("UIShadow")
+Root.Frame11 = Instance.new("Frame")
+Root.UICorner6 = Instance.new("UICorner")
+Root.ImageLabel36 = Instance.new("ImageLabel")
+Root.UIShadow4 = Instance.new("UIShadow")
+Root.TextLabel6 = Instance.new("TextLabel")
+Root.ScrollingFrame4 = Instance.new("ScrollingFrame")
+Root.UIGridLayout5 = Instance.new("UIGridLayout")
+Root.TextLabel7 = Instance.new("TextLabel")
 
-local v2 = {
+local Primary = {
 	ScreenGui1 = {
 		Name = "__KryziumUI.Designer",
 		DisplayOrder = 0,
@@ -118,7 +107,7 @@ local v2 = {
 		Visible = true,
 		ZIndex = 1,
 		Active = false,
-		Parent = v1.ScreenGui1,
+		Parent = Root.ScreenGui1,
 	},
 	Frame2 = {
 		Name = "_SideBar",
@@ -138,12 +127,12 @@ local v2 = {
 		Visible = true,
 		ZIndex = 1,
 		Active = false,
-		Parent = v1.Frame1,
+		Parent = Root.Frame1,
 	},
 	UICorner1 = {
 		Name = "UICorner",
 		CornerRadius = UDim.new(0, 5),
-		Parent = v1.Frame2,
+		Parent = Root.Frame2,
 	},
 	ScrollingFrame1 = {
 		Name = "ScrollingFrame",
@@ -169,7 +158,7 @@ local v2 = {
 		ScrollBarImageColor3 = Color3.fromRGB(170, 0, 0),
 		ScrollingDirection = Enum.ScrollingDirection.XY,
 		ScrollingEnabled = true,
-		Parent = v1.Frame2,
+		Parent = Root.Frame2,
 	},
 	UIGridLayout1 = {
 		Name = "UIGridLayout",
@@ -179,7 +168,7 @@ local v2 = {
 		HorizontalAlignment = Enum.HorizontalAlignment.Left,
 		VerticalAlignment = Enum.VerticalAlignment.Top,
 		SortOrder = Enum.SortOrder.LayoutOrder,
-		Parent = v1.ScrollingFrame1,
+		Parent = Root.ScrollingFrame1,
 	},
 	UIStroke1 = {
 		Name = "UIStroke",
@@ -188,12 +177,12 @@ local v2 = {
 		Transparency = 1,
 		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 		LineJoinMode = Enum.LineJoinMode.Round,
-		Parent = v1.Frame2,
+		Parent = Root.Frame2,
 	},
 	UICorner2 = {
 		Name = "UICorner",
 		CornerRadius = UDim.new(0, 0),
-		Parent = v1.Frame1,
+		Parent = Root.Frame1,
 	},
 	Frame3 = {
 		Name = "_Header",
@@ -213,7 +202,7 @@ local v2 = {
 		Visible = true,
 		ZIndex = 1,
 		Active = false,
-		Parent = v1.Frame1,
+		Parent = Root.Frame1,
 	},
 	Frame4 = {
 		Name = "Frame",
@@ -233,12 +222,12 @@ local v2 = {
 		Visible = true,
 		ZIndex = 1,
 		Active = false,
-		Parent = v1.Frame3,
+		Parent = Root.Frame3,
 	},
 	UICorner3 = {
 		Name = "UICorner",
 		CornerRadius = UDim.new(0, 8),
-		Parent = v1.Frame4,
+		Parent = Root.Frame4,
 	},
 	Frame5 = {
 		Name = "Frame",
@@ -258,12 +247,12 @@ local v2 = {
 		Visible = true,
 		ZIndex = 1,
 		Active = false,
-		Parent = v1.Frame4,
+		Parent = Root.Frame4,
 	},
 	UICorner4 = {
 		Name = "UICorner",
 		CornerRadius = UDim.new(0, 8),
-		Parent = v1.Frame5,
+		Parent = Root.Frame5,
 	},
 	TextLabel1 = {
 		Name = "TextLabel",
@@ -295,7 +284,7 @@ local v2 = {
 		TextYAlignment = Enum.TextYAlignment.Center,
 		FontFace = Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
 		RichText = true,
-		Parent = v1.Frame5,
+		Parent = Root.Frame5,
 	},
 	UIGradient1 = {
 		Name = "UIGradient",
@@ -303,7 +292,7 @@ local v2 = {
 		Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0, 0), NumberSequenceKeypoint.new(1, 0, 0)}),
 		Rotation = -90,
 		Offset = Vector2.new(0, 0),
-		Parent = v1.TextLabel1,
+		Parent = Root.TextLabel1,
 	},
 	ImageLabel1 = {
 		Name = "ImageLabel",
@@ -331,7 +320,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame5,
+		Parent = Root.Frame5,
 	},
 	ImageLabel2 = {
 		Name = "ImageLabel",
@@ -359,7 +348,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame3,
+		Parent = Root.Frame3,
 	},
 	ImageLabel3 = {
 		Name = "ImageLabel",
@@ -387,7 +376,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame3,
+		Parent = Root.Frame3,
 	},
 	ImageLabel4 = {
 		Name = "ImageLabel",
@@ -415,7 +404,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame3,
+		Parent = Root.Frame3,
 	},
 	ImageLabel5 = {
 		Name = "ImageLabel",
@@ -443,7 +432,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame3,
+		Parent = Root.Frame3,
 	},
 	ImageLabel6 = {
 		Name = "ImageLabel",
@@ -471,7 +460,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame3,
+		Parent = Root.Frame3,
 	},
 	ImageLabel7 = {
 		Name = "ImageLabel",
@@ -499,7 +488,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame3,
+		Parent = Root.Frame3,
 	},
 	ImageLabel8 = {
 		Name = "ImageLabel",
@@ -527,7 +516,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame3,
+		Parent = Root.Frame3,
 	},
 	ScrollingFrame2 = {
 		Name = "ItemGrid",
@@ -553,7 +542,7 @@ local v2 = {
 		ScrollBarImageColor3 = Color3.fromRGB(0, 0, 0),
 		ScrollingDirection = Enum.ScrollingDirection.XY,
 		ScrollingEnabled = true,
-		Parent = v1.Frame1,
+		Parent = Root.Frame1,
 	},
 	Frame6 = {
 		Name = "Main",
@@ -573,7 +562,7 @@ local v2 = {
 		Visible = true,
 		ZIndex = 1,
 		Active = false,
-		Parent = v1.ScrollingFrame2,
+		Parent = Root.ScrollingFrame2,
 	},
 	UIGridLayout2 = {
 		Name = "UIGridLayout",
@@ -583,7 +572,7 @@ local v2 = {
 		HorizontalAlignment = Enum.HorizontalAlignment.Left,
 		VerticalAlignment = Enum.VerticalAlignment.Top,
 		SortOrder = Enum.SortOrder.LayoutOrder,
-		Parent = v1.Frame6,
+		Parent = Root.Frame6,
 	},
 	ImageButton1 = {
 		Name = "Search",
@@ -612,7 +601,7 @@ local v2 = {
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
 		AutoButtonColor = true,
-		Parent = v1.Frame1,
+		Parent = Root.Frame1,
 	},
 	Frame7 = {
 		Name = "Frame",
@@ -632,12 +621,12 @@ local v2 = {
 		Visible = true,
 		ZIndex = 1,
 		Active = false,
-		Parent = v1.ImageButton1,
+		Parent = Root.ImageButton1,
 	},
 	UICorner5 = {
 		Name = "UICorner",
 		CornerRadius = UDim.new(0, 3),
-		Parent = v1.Frame7,
+		Parent = Root.Frame7,
 	},
 	TextBox1 = {
 		Name = "TextBox",
@@ -670,7 +659,7 @@ local v2 = {
 		FontFace = Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal),
 		ClearTextOnFocus = true,
 		MultiLine = false,
-		Parent = v1.Frame7,
+		Parent = Root.Frame7,
 	},
 	Frame8 = {
 		Name = "Frame",
@@ -690,7 +679,7 @@ local v2 = {
 		Visible = true,
 		ZIndex = 1,
 		Active = false,
-		Parent = v1.Frame7,
+		Parent = Root.Frame7,
 	},
 	UIGridLayout3 = {
 		Name = "UIGridLayout",
@@ -700,11 +689,11 @@ local v2 = {
 		HorizontalAlignment = Enum.HorizontalAlignment.Left,
 		VerticalAlignment = Enum.VerticalAlignment.Top,
 		SortOrder = Enum.SortOrder.LayoutOrder,
-		Parent = v1.Frame8,
+		Parent = Root.Frame8,
 	},
 	UIShadow1 = {
 		Name = "UIShadow",
-		Parent = v1.ImageButton1,
+		Parent = Root.ImageButton1,
 	},
 	ImageButton2 = {
 		Name = "Info",
@@ -733,7 +722,7 @@ local v2 = {
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
 		AutoButtonColor = true,
-		Parent = v1.Frame1,
+		Parent = Root.Frame1,
 	},
 	ImageLabel9 = {
 		Name = "InfoBox",
@@ -761,7 +750,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.ImageButton2,
+		Parent = Root.ImageButton2,
 	},
 	TextLabel2 = {
 		Name = "TextLabel",
@@ -793,7 +782,7 @@ local v2 = {
 		TextYAlignment = Enum.TextYAlignment.Center,
 		FontFace = Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
 		RichText = false,
-		Parent = v1.ImageLabel9,
+		Parent = Root.ImageLabel9,
 	},
 	ScrollingFrame3 = {
 		Name = "ScrollingFrame",
@@ -819,7 +808,7 @@ local v2 = {
 		ScrollBarImageColor3 = Color3.fromRGB(130, 8, 8),
 		ScrollingDirection = Enum.ScrollingDirection.XY,
 		ScrollingEnabled = true,
-		Parent = v1.ImageLabel9,
+		Parent = Root.ImageLabel9,
 	},
 	UIGridLayout4 = {
 		Name = "UIGridLayout",
@@ -829,7 +818,7 @@ local v2 = {
 		HorizontalAlignment = Enum.HorizontalAlignment.Left,
 		VerticalAlignment = Enum.VerticalAlignment.Top,
 		SortOrder = Enum.SortOrder.LayoutOrder,
-		Parent = v1.ScrollingFrame3,
+		Parent = Root.ScrollingFrame3,
 	},
 	TextLabel3 = {
 		Name = "Version",
@@ -861,7 +850,7 @@ local v2 = {
 		TextYAlignment = Enum.TextYAlignment.Center,
 		FontFace = Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
 		RichText = false,
-		Parent = v1.ScrollingFrame3,
+		Parent = Root.ScrollingFrame3,
 	},
 	TextLabel4 = {
 		Name = "Origin",
@@ -893,7 +882,7 @@ local v2 = {
 		TextYAlignment = Enum.TextYAlignment.Center,
 		FontFace = Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
 		RichText = false,
-		Parent = v1.ScrollingFrame3,
+		Parent = Root.ScrollingFrame3,
 	},
 	TextLabel5 = {
 		Name = "Identifier",
@@ -925,11 +914,11 @@ local v2 = {
 		TextYAlignment = Enum.TextYAlignment.Center,
 		FontFace = Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
 		RichText = false,
-		Parent = v1.ScrollingFrame3,
+		Parent = Root.ScrollingFrame3,
 	},
 	UIShadow2 = {
 		Name = "UIShadow",
-		Parent = v1.ImageButton2,
+		Parent = Root.ImageButton2,
 	},
 	Frame9 = {
 		Name = "_Alert",
@@ -949,7 +938,7 @@ local v2 = {
 		Visible = false,
 		ZIndex = 1,
 		Active = true,
-		Parent = v1.ScreenGui1,
+		Parent = Root.ScreenGui1,
 	},
 	Frame10 = {
 		Name = "Cubes",
@@ -969,7 +958,7 @@ local v2 = {
 		Visible = true,
 		ZIndex = 1,
 		Active = false,
-		Parent = v1.Frame9,
+		Parent = Root.Frame9,
 	},
 	ImageLabel10 = {
 		Name = "Grid",
@@ -997,7 +986,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel11 = {
 		Name = "Grid",
@@ -1025,7 +1014,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel12 = {
 		Name = "Grid",
@@ -1053,7 +1042,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel13 = {
 		Name = "Grid",
@@ -1081,7 +1070,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel14 = {
 		Name = "Grid",
@@ -1109,7 +1098,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel15 = {
 		Name = "Grid",
@@ -1137,7 +1126,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel16 = {
 		Name = "Grid",
@@ -1165,7 +1154,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel17 = {
 		Name = "Grid",
@@ -1193,7 +1182,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel18 = {
 		Name = "Grid",
@@ -1221,7 +1210,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel19 = {
 		Name = "Grid",
@@ -1249,7 +1238,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel20 = {
 		Name = "Grid",
@@ -1277,7 +1266,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel21 = {
 		Name = "Grid",
@@ -1305,7 +1294,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel22 = {
 		Name = "Grid",
@@ -1333,7 +1322,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel23 = {
 		Name = "Grid",
@@ -1361,7 +1350,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel24 = {
 		Name = "Grid",
@@ -1389,7 +1378,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel25 = {
 		Name = "Grid",
@@ -1417,7 +1406,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel26 = {
 		Name = "Grid",
@@ -1445,7 +1434,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel27 = {
 		Name = "Grid",
@@ -1473,7 +1462,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel28 = {
 		Name = "Grid",
@@ -1501,7 +1490,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel29 = {
 		Name = "Grid",
@@ -1529,7 +1518,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel30 = {
 		Name = "Grid",
@@ -1557,7 +1546,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel31 = {
 		Name = "Grid",
@@ -1585,7 +1574,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel32 = {
 		Name = "Grid",
@@ -1613,7 +1602,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel33 = {
 		Name = "Grid",
@@ -1641,7 +1630,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel34 = {
 		Name = "Grid",
@@ -1669,7 +1658,7 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	ImageLabel35 = {
 		Name = "Grid",
@@ -1697,11 +1686,11 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	UIShadow3 = {
 		Name = "UIShadow",
-		Parent = v1.Frame10,
+		Parent = Root.Frame10,
 	},
 	Frame11 = {
 		Name = "Frame",
@@ -1721,12 +1710,12 @@ local v2 = {
 		Visible = true,
 		ZIndex = 1,
 		Active = false,
-		Parent = v1.Frame9,
+		Parent = Root.Frame9,
 	},
 	UICorner6 = {
 		Name = "UICorner",
 		CornerRadius = UDim.new(0, 5),
-		Parent = v1.Frame11,
+		Parent = Root.Frame11,
 	},
 	ImageLabel36 = {
 		Name = "ImageLabel",
@@ -1754,11 +1743,11 @@ local v2 = {
 		SliceScale = 1,
 		ImageRectOffset = Vector2.new(0, 0),
 		ImageRectSize = Vector2.new(0, 0),
-		Parent = v1.Frame11,
+		Parent = Root.Frame11,
 	},
 	UIShadow4 = {
 		Name = "UIShadow",
-		Parent = v1.ImageLabel36,
+		Parent = Root.ImageLabel36,
 	},
 	TextLabel6 = {
 		Name = "TextLabel",
@@ -1790,7 +1779,7 @@ local v2 = {
 		TextYAlignment = Enum.TextYAlignment.Center,
 		FontFace = Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
 		RichText = false,
-		Parent = v1.Frame11,
+		Parent = Root.Frame11,
 	},
 	ScrollingFrame4 = {
 		Name = "ScrollingFrame",
@@ -1816,7 +1805,7 @@ local v2 = {
 		ScrollBarImageColor3 = Color3.fromRGB(0, 0, 0),
 		ScrollingDirection = Enum.ScrollingDirection.XY,
 		ScrollingEnabled = true,
-		Parent = v1.Frame11,
+		Parent = Root.Frame11,
 	},
 	UIGridLayout5 = {
 		Name = "UIGridLayout",
@@ -1826,7 +1815,7 @@ local v2 = {
 		HorizontalAlignment = Enum.HorizontalAlignment.Left,
 		VerticalAlignment = Enum.VerticalAlignment.Top,
 		SortOrder = Enum.SortOrder.LayoutOrder,
-		Parent = v1.ScrollingFrame4,
+		Parent = Root.ScrollingFrame4,
 	},
 	TextLabel7 = {
 		Name = "TextLabel",
@@ -1858,22 +1847,22 @@ local v2 = {
 		TextYAlignment = Enum.TextYAlignment.Center,
 		FontFace = Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
 		RichText = false,
-		Parent = v1.ScrollingFrame4,
+		Parent = Root.ScrollingFrame4,
 	},
 }
 
-for chave, props in v2 do
+for chave, props in Primary do
 	for prop, val in props do
 		if prop ~= "Parent" then
-			v1[chave][prop] = val
+			Root[chave][prop] = val
 		end
 	end
 end
 
-for chave, props in v2 do
+for chave, props in Primary do
 	if props.Parent then
-		v1[chave].Parent = props.Parent
+		Root[chave].Parent = props.Parent
 	end
 end
 
-return v1.ScreenGui1
+return Root.ScreenGui1
