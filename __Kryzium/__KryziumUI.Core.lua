@@ -35,9 +35,9 @@ function Core:MakeWindow(Values)
     local Designer=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.Designer.lua')()
     local Constants=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.DesignerConstants.lua')();
     local RobloxFolder=Make('Folder',{
-        Parent=CoreGui,
         Name='RobloxFolder'
     });
+    RobloxFolder.Parent=CoreGui
     local Parents={
         [1]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.DesignerConstants'});
         [2]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.EventSigners'});
