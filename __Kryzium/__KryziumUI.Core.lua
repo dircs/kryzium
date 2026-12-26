@@ -31,7 +31,7 @@ end
 
 function Core:MakeWindow(Values)
     assert(type(Values)=='table','First argument for MakeWindow expects a table for definition of its special properties')
-    if getn(Values)==0 then warn('There is no arguments to define the current window. Sorry for that')return end;
+    
     local Window={}
     local Designer=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__KryziumUI.Designer.lua')()
     local Constants=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.DesignerConstants.lua')();
