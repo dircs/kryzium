@@ -2,7 +2,7 @@ local table=table;
 local getn=table.getn
 local loadstring=loadstring
 local g=function(x) return Game:GetService(x) end
-
+--
 local Core = {}
 
 local CoreGui=g('CoreGui')
