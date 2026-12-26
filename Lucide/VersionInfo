@@ -1,0 +1,6 @@
+local VersionInfo = {
+	PackageVersion = "0.1.3",
+	LucideVersion = "0.563.0"
+}
+
+return VersionInfo
