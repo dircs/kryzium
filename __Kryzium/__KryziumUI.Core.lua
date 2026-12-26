@@ -1,13 +1,13 @@
 local table=table;
 local getn=table.getn
 local loadstring=loadstring
+local g=function(x) return Game:GetService(x) end
 
 local LucideRoblox=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/Lucide/Main')();
 
 local Core = {}
 
-local RobloxCoreGui=Game.CoreGui;
-print(RobloxCoreGui)
+local CoreGui=g('CoreGui')
 
 local Modify=function(v,Table)
     assert(type(Table)=='table','internal error Second argument expects an Table but received nil')
@@ -34,7 +34,10 @@ function Core:MakeWindow(Values)
     local Window={}
     local Designer=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.Designer.lua')()
     local Constants=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.DesignerConstants.lua')();
-    local RobloxFolder=Make('Folder',{Parent=RobloxCoreGui,Name='RobloxFolder'});
+    local RobloxFolder=Make('Folder',{
+        Parent=CoreGui,
+        Name='RobloxFolder'
+    });
     local Parents={
         [1]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.DesignerConstants'});
         [2]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.EventSigners'});
