@@ -3,8 +3,6 @@ local getn=table.getn
 local loadstring=loadstring
 local g=function(x) return Game:GetService(x) end
 
---local LucideRoblox=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/Helpers/Lucide/Main')();
-
 local Core = {}
 
 local CoreGui=g('CoreGui')
