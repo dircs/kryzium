@@ -70,7 +70,7 @@ function Core:MakeWindow(Values)
         })
     };
     local SelectTabEvent=Make('BindableEvent',{Name='SelectTabEvent',Parent=Parents[2]})
-    local SelectTabVisual=Make('BindableEVent',{Name='SelectTabVisual',Parent=Parents[2]})
+    local SelectTabVisual=Make('BindableEvent',{Name='SelectTabVisual',Parent=Parents[2]})
     Designer['_Primary'].ItemGrid.Parent=Parents[1]
     Constants.Parent=Parents[1]
     SelectTabVisual.Event:Connect(function (MainDetails)
