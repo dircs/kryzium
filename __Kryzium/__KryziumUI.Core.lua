@@ -213,7 +213,7 @@ function Core:MakeWindow(Values)
             --update
             local gee=Tabs[G][1]
             local uim=UDim2.new(gee.Position.X.Scale-1,0,gee.Position.Y.Scale,0)
-            local v1=g'TweenService':Create(g,t(0.5,Enum.EasingStyle.Quad),{Position=uim})
+            local v1=g'TweenService':Create(gee,t(0.5,Enum.EasingStyle.Quad),{Position=uim})
             SoundEffectsLoads[1]:Play();
             v1:Play()
         end)
