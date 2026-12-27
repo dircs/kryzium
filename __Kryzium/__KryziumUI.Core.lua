@@ -121,6 +121,7 @@ function Core:MakeWindow(Values)
             for _,v in pairs(Tabs)do
                 for _, pro in pairs(v)do
                     if typeof(pro)=='Instance' and pro.Name~='Tab' then
+                        print('Tweening')
                         local Anim=tween(pro,t(0.5,Enum.EasingStyle.Quad),{Position=UDim2.new(pro.Position.X.Scale+1,0,pro.Position.Y.Scale,0)})
                         Anim:Play();
                         Anim.Completed:Once(function ()
