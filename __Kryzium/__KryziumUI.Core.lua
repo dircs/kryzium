@@ -180,7 +180,7 @@ function Core:MakeWindow(Values)
             BackgroundTransparency=1;
             Parent=MainDetails;
         })
-        local TabName=Make('Frame',{
+        local TabName=Make('TextLabel',{
             Name='TabName';
             Position=UDim2.new(0.241, 0,0.1, 0);
             FontFace=Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal);
