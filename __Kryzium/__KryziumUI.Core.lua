@@ -122,6 +122,7 @@ function Core:MakeWindow(Values)
                 for _, pro in pairs(v)do
                     if typeof(pro)=='Instance' and pro.Name~='Tab' then
                         --1.228, 0,0.097, 0
+                        print(pro.ClassName)
                         local Anim=tween(pro,nil,{})
                         Anim:Play();
                         Anim.Completed:Once(function ()
