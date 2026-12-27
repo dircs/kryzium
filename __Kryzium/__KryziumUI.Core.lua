@@ -211,7 +211,7 @@ function Core:MakeWindow(Values)
                 SelectTabVisual:Fire(MainDetails)
             end
             --update
-            local v1=g'TweenService':Create(Tabs[G],t(0.5,Enum.EasingStyle.Quad),{Position=UDim2.new(Tabs[G][1].Position.X.Scale-1,0,Tabs[G][1].Position.Y.Scale,0)})
+            local v1=g'TweenService':Create(Tabs[G],t(0.5,Enum.EasingStyle.Quad),{Position=Tabs[G][2]})
             SoundEffectsLoads[1]:Play();
             v1:Play()
         end)
