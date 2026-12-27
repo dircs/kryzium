@@ -121,7 +121,10 @@ function Core:MakeWindow(Values)
         local function Hide()
             for _,v in pairs(Tabs)do
                 for i,a in pairs(v)do
-                    print(typeof(i),typeof(a))
+                    if typeof(i)=='Instance' and i.Name~='Tab' then
+                        local Anim=tween(i,t(1),{Position=UDim2.new(1.228, 0,0.097, 0)})
+                        Anim:Play()
+                    end
                 end
             end
         end
