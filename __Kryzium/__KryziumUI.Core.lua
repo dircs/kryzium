@@ -121,7 +121,7 @@ function Core:MakeWindow(Values)
             for _,v in pairs(Tabs)do
                 for _, pro in pairs(v)do
                     if typeof(pro)=='Instance' and pro.Name~='Tab' then
-                        local Anim=tween(pro,t(0.5,Enum.EasingStyle.Quad),{Position=UDim2.new(tonumber(pro.Position.X.Scale)+1,0,pro.Position.Y.Scale,0)})
+                        local Anim=tween(pro,t(0.5,Enum.EasingStyle.Quad),{Position=UDim2.new(1.228, 0,0.097, 0)})
                         Anim:Play();
                         Anim.Completed:Once(function ()
                             pro.Visible=false;
@@ -185,7 +185,7 @@ function Core:MakeWindow(Values)
             Position=UDim2.new(0.241, 0,0.1, 0);
             FontFace=Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal);
             Text='Normal';
-            TextColor3=Color3.new(148/255, 163/255, 184/255);
+            TextColor3=Color3.fromRGB(148, 163, 184);
             TextScaled=true;
             Size=UDim2.new(0.759, 0,0.8, 0);
             BackgroundTransparency=1;
@@ -193,7 +193,8 @@ function Core:MakeWindow(Values)
         })
         local Icon=Make('ImageLabel',{
             Name='Icon';
-            ImageColor3=Color3.new(148/255, 163/255, 184/255);
+            ImageColor3=Color3.fromRGB(148, 163, 184);
+            BackgroundTransparency=1;
             Image='rbxassetid://90772598877161';
             ResampleMode=Enum.ResamplerMode.Pixelated;
             Position=UDim2.new(0.017, 0,0.167, 0);
