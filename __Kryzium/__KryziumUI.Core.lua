@@ -212,10 +212,14 @@ function Core:MakeWindow(Values)
             end
             --update
             local grid=Tabs[G][1]
-            local uim=UDim2.new(grid.Position.X.Scale - 1,0,grid.Position.Y.Scale,0)
-            local v1=tween(grid,t(0.5,Enum.EasingStyle.Quad),{Position=uim})
-            SoundEffectsLoads[1]:Play();
-            v1:Play()
+            if typeof(grid)=='Instance' and grid:IsA'GuiObject' then
+                local uim=UDim2.new(grid.Position.X.Scale - 1,0,grid.Position.Y.Scale,0)
+                local v1=tween(grid,t(0.5,Enum.EasingStyle.Quad),{Position=uim})
+                SoundEffectsLoads[1]:Play();
+                v1:Play()
+            else
+                warn('Unidentified object',grid,typeof(grid))
+            end
         end)
         Tabs[G+1]=NewSideBarTab
         NewSideBarTab.Parent=Designer['_Primary']._SideBar.ScrollingFrame
