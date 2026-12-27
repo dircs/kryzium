@@ -117,14 +117,11 @@ function Core:MakeWindow(Values)
         end)
     end)
     SelectTabEvent.Event:Connect(function (TabTable,secondary)
+        --1.228, 0,0.097, 0
         local function Hide()
             for _,v in pairs(Tabs)do
-                for _, pro in pairs(v)do
-                    if typeof(pro)=='Instance' and pro.Name~='Tab' then
-                        --1.228, 0,0.097, 0
-                        local tween=g'TweenService':Create(pro, TweenInfo.new(1,Enum.EasingStyle.Quad,Enum.EasingDirection.InOut),{Position=UDim2.new(1.228, 0,0.097, 0)});
-                        tween:Play();
-                    end
+                for i,a in pairs(v)do
+                    print(typeof(i),typeof(a))
                 end
             end
         end
