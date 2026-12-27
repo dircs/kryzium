@@ -15,7 +15,7 @@ local Modify=function(cn,Table)
 
     for i,v in pairs(Table)do
         if type(i)=='number'then
-            cn.Parent=i
+            cn.Parent=v
         else
             cn[i]=v;
         end
@@ -211,7 +211,8 @@ function Core:MakeWindow(Values)
                 SelectTabVisual:Fire(MainDetails)
             end
             --update
-            local v1=g'TweenService':Create(Tabs[G][1],t(0.5,Enum.EasingStyle.Quad),{Position=UDim2.new(Tabs[G][1].Position.X.Scale-1,0,Tabs[G][1].Position.Y.Scale,0)})
+            local g=Tabs[G][1]
+            local v1=g'TweenService':Create(g,t(0.5,Enum.EasingStyle.Quad),{Position=UDim2.new(g.Position.X.Scale-1,0,g.Position.Y.Scale,0)})
             SoundEffectsLoads[1]:Play();
             v1:Play()
         end)
