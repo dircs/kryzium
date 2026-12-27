@@ -74,7 +74,6 @@ function Core:MakeWindow(Values)
     Designer['_Primary'].ItemGrid.Parent=Parents[1]
     Constants.Parent=Parents[1]
     SelectTabVisual.Event:Connect(function (MainDetails)
-        if not MainDetails then return end;
         for _,Table in pairs(Tabs)do
             for _,obj in pairs(Table)do
                 if obj and typeof(obj)=='Instance' and obj.Name=='Tab' then
@@ -89,6 +88,7 @@ function Core:MakeWindow(Values)
                 end
             end
         end
+        if not MainDetails then return end;
         local Line=MainDetails['Line'];
         local Main=MainDetails['Line'];
 
@@ -204,10 +204,12 @@ function Core:MakeWindow(Values)
             Active=not Active;
             if not Active then
                 SelectedTab=nil;
-                SelectTabEvent(nil,true)
+                SelectTabEvent:Fire(nil,true)
+                SelectTabVisual:Fire(nil)
             else
                 SelectedTab=Tabs[G];
                 SelectTabEvent:Fire(Tabs[G])
+                SelectTabVisual:Fire(MainDetails)
             end
             local v1=g'TweenService':Create(Tabs[G],t(0.5,Enum.EasgingStyle.Quad),{Position=UDim2.new(Tabs[G].Position.X.Scale-1,0,Tabs[G].Position.Y.Scale,0)})
             SoundEffectsLoads[1]:Play();
