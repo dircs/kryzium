@@ -195,7 +195,7 @@ function Core:MakeWindow(Values)
             Name='Icon';
             ImageColor3=Color3.new(148/255, 163/255, 184/255);
             Image='rbxassetid://90772598877161';
-            ResamplerMode=Enum.ResamplerMode.Pixelated;
+            ResampleMode=Enum.ResamplerMode.Pixelated;
             Position=UDim2.new(0.017, 0,0.167, 0);
             Size=UDim2.new(0.172, 0,0.667, 0);
             Parent=NewSideBarTab;
