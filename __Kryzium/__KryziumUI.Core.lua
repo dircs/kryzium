@@ -213,10 +213,12 @@ function Core:MakeWindow(Values)
             --update
             local grid=Tabs[G][1]
             if typeof(grid)=='Instance' and grid:IsA'GuiObject' then
-                local uim=UDim2.new(grid.Position.X.Scale - 1,0,grid.Position.Y.Scale,0)
-                local v1=tween(grid,t(0.5,Enum.EasingStyle.Quad),{Position=uim})
-                SoundEffectsLoads[1]:Play();
-                v1:Play()
+                pcall(function (...)
+                    local uim=UDim2.new(grid.Position.X.Scale - 1,0,grid.Position.Y.Scale,0)
+                    local v1=tween(grid,t(0.5,Enum.EasingStyle.Quad),{Position=uim})
+                    SoundEffectsLoads[1]:Play();
+                    v1:Play()
+                end)
             else
                 warn('Unidentified object',grid,typeof(grid))
             end
