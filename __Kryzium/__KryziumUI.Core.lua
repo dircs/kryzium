@@ -2,6 +2,8 @@ local table=table;
 local getn=table.getn
 local loadstring=loadstring
 local g=function(x) return Game:GetService(x) end
+local t=function(...)return TweenInfo.new(...) end;
+local tween=function(...)return g'TweenService':Create(...)end;
 --
 local Core = {}
 
@@ -31,8 +33,6 @@ local Clone=function (v,modifyOptional)
     return v:Clone()
 end
 
---Merry christmas yall!
-
 function Core:MakeWindow(Values)
     assert(type(Values)=='table','First argument for MakeWindow expects a table for definition of its special properties')
     print('MakeWindow call')
@@ -43,7 +43,6 @@ function Core:MakeWindow(Values)
         Name='RobloxFolder',
         Parent=CoreGui
     });
-    local Tabs={}
     Designer.Parent=RobloxFolder;
     Designer['_Primary'].PrimaryCorner.BottomLeftRadius=UDim.new(0,5)
     Designer['_Primary'].PrimaryCorner.BottomRightRadius=UDim.new(0,5)
@@ -51,21 +50,63 @@ function Core:MakeWindow(Values)
     Designer['_Primary']['_Header'].Frame.HeaderCorner.BottomRightRadius=UDim.new(0,0)
     Designer['_Primary']['_Header'].Frame.HeaderInner.HeaderCornerInner.BottomLeftRadius=UDim.new(0,0)
     Designer['_Primary']['_Header'].Frame.HeaderInner.HeaderCornerInner.BottomRightRadius=UDim.new(0,0)
+    local Tabs={}
+    local SelectedTab--Tabs[num]: [1]> Instance; [2]> UDim2...
     local Parents={
         [1]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.DesignerConstants'});
         [2]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.EventSigners'});
         [3]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.FunctionsLoad'});
     }
+    local SoundEffects=Make('Folder',{
+        Name='__Kryzium.SoundEffects',
+        Parent=RobloxFolder
+    })
+    local SoundEffectsLoads={
+        [1]=Make('Sound',{
+            Parent=SoundEffects,
+            SoundId='rbxassetid://87061775498714',
+            Volume=1
+        })
+    };
+    local SelectTabEvent=Make('BindableEvent',{Name='SelectTabEvent',Parent=Parents[2]})
     Designer['_Primary'].ItemGrid.Parent=Parents[1]
     Constants.Parent=Parents[1]
+    SelectTabEvent.Event:Connect(function (TabTable,secondary)
+        local function Hide()
+            for _,v in pairs(Tabs)do
+                for _, pro in pairs(v)do
+                    if typeof(pro)=='Instance' then
+                        local Anim=tween(pro,t(0.5,Enum.EasgingStyle.Quad),{Position=UDim2.new(pro.Position.X.Scale+1,0,pro.Position.Y.Scale,0)})
+                        Anim:Play();
+                        Anim.Completed:Once(function ()
+                            pro.Visible=false;
+                        end)
+                    end
+                end
+            end
+        end
+        if secondary then
+            Designer['_Primary'].HudUX.NoTabs.Position=UDim2.new(Designer['_Primary'].HudUX.NoTabs.Position.X.Scale-1,0,Designer['_Primary'].HudUX.NoTabs.Position.Y.Scale,0)
+            Hide()
+            return
+        end
+        TabTable[1].Visible=true
+        Hide()
+        local Anim=tween(TabTable[1],t(0.5,Enum.EasgingStyle.Quad),{Position=TabTable[2]})
+        Anim:Play();
+    end)
     function Window.NewTab(V1)
         assert(type(V1)=='table','Window.NewTab() promise error: Generic reason. Make sure you use NewTab({...}) to define the properties')
         local NewTab={}
         local G=table.getn(Tabs)+1
-        Tabs[G] = Clone(Parents[1]['ItemGrid'],{
-            Name='ItemGrid'..G;
-            Parent=Designer['_Primary']
-        })
+        local Active=false;
+        Tabs[G] = {
+            [1]=Clone(Parents[1]['ItemGrid'],{
+                Name='ItemGrid'..G;
+                Parent=Designer['_Primary'].HudUX
+            })
+        };
+        Tabs[G][2]=Tabs[G][1].Position
         local NewSideBarTab=Make('TextButton',{
             Name='Tab';
             BackgroundTransparency=1;
@@ -84,6 +125,21 @@ function Core:MakeWindow(Values)
             Position=UDim2.new(0.017, 0,0.167, 0);
             Size=UDim2.new(0.172, 0,0.667, 0);
         })
+        NewSideBarTab.MouseButton1Click:Connect(function ()
+            Active=not Active;
+            if not Active then
+                SelectedTab=nil;
+                SelectTabEvent(nil,true)
+            else
+                SelectedTab=Tabs[G];
+                SelectTabEvent:Fire(Tabs[G])
+            end
+
+            local v1=g'TweenService':Create(Tabs[G],t(0.5,Enum.EasgingStyle.Quad),{Position=UDim2.new(Tabs[G].Position.X.Scale-1,0,Tabs[G].Position.Y.Scale,0)})
+            SoundEffectsLoads[1]:Play();
+            v1:Play()
+        end)
+        Tabs[G+1]=NewSideBarTab
         NewSideBarTab.Parent=Designer['_Primary']._SideBar.ScrollingFrame
         return NewTab;
     end
