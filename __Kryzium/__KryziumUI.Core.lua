@@ -1,4 +1,5 @@
 local table=table;
+local typeof=typeof
 local getn=table.getn
 local loadstring=loadstring
 local g=function(x) return Game:GetService(x) end
@@ -69,8 +70,52 @@ function Core:MakeWindow(Values)
         })
     };
     local SelectTabEvent=Make('BindableEvent',{Name='SelectTabEvent',Parent=Parents[2]})
+    local SelectTabVisual=Make('BindableEVent',{Name='SelectTabVisual',Parent=Parents[2]})
     Designer['_Primary'].ItemGrid.Parent=Parents[1]
     Constants.Parent=Parents[1]
+    SelectTabVisual.Event:Connect(function (MainDetails)
+        if not MainDetails then return end;
+        for _,Table in pairs(Tabs)do
+            for _,obj in pairs(Table)do
+                if obj and typeof(obj)=='Instance' and obj.Name=='Tab' then
+                    for _, Objects in pairs(obj.MainDetails:GetChildren())do
+                        local Fade=tween(Objects,t(0.4),{BackgroundTransparency=1})
+                        local NormalColor=tween(obj.TabName,t(0.1),{TextColor3=Color3.new(148/255, 163/255, 184/255)})
+                        Fade:Play();
+                        Fade.Completed:Once(function ()
+                            NormalColor:Play();
+                        end)
+                    end
+                end
+            end
+        end
+        local Line=MainDetails['Line'];
+        local Main=MainDetails['Line'];
+
+        local TabName=MainDetails.Parent['TabName'];
+
+        local Color=Line.BackgroundColor3
+        local WhiteAnim=tween(Line,t(0.2),{BackgroundColor3=Color3.fromRGB(255,255,255)});
+        local BackAnim=tween(Line,t(0.2),{BackgroundColor3=Color});
+        local TAnim=tween(Line,t(0.4),{BackgroundTransparency=0});
+
+        local Chart=tween(MainDetails.Parent['TabName'],t(0.1),{TextColor3=Color3.fromRGB(255,255,255)})
+
+        local TabAnim=tween(TabName,t(0.1),{Position=UDim2.new(TabName.Position.X.Scale+0.05,0,TabName.Position.Y.Scale,0)})
+        local TabAnimReverse=tween(TabName,t(0.1),{Position=UDim2.new(TabName.Position.X.Scale-0.05,0,TabName.Position.Y.Scale,0)})
+
+        local MainAnim=tween(Main,t(0.4),{BackgroundTransparency=1});
+
+        WhiteAnim:Play();
+        TAnim:Play();
+        MainAnim:Play()
+        TabAnim:Play()
+        Chart:Play();
+        WhiteAnim.Completed:Once(function ()
+            TabAnimReverse:Play();
+            BackAnim:Play()
+        end)
+    end)
     SelectTabEvent.Event:Connect(function (TabTable,secondary)
         local function Hide()
             for _,v in pairs(Tabs)do
@@ -113,17 +158,47 @@ function Core:MakeWindow(Values)
             Size=UDim2.new(0, 200,0, 50);
             TextTransparency=1
         })
-        local MainDetails=Make('TextButton',{
+        local MainDetails=Make('Frame',{
             Name='MainDetails';
-            Parent=NewSideBarTab;
             Size=UDim2.new(1,0,1,0);
             BackgroundTransparency=1;
+            Parent=NewSideBarTab;
+        })
+        local Line=Make('Frame',{
+            Name='Line';
+            Size=UDim2.new(0.1,0,1,0);
+            BackgroundColor3=Color3.new(1,0,0);
+            BackgroundTransparency=1;
+            Parent=MainDetails;
+            ZIndex=-1
+        })
+        local Main=Make('Frame',{
+            Name='Main';
+            Position=UDim2.new(0.02, 0,0, 0);
+            Size=UDim2.new(0.97, 0,1, 0);
+            BackgroundColor3=Color3.new(25/255, 12/255, 12/255);
+            BackgroundTransparency=1;
+            Parent=MainDetails;
+        })
+        local TabName=Make('Frame',{
+            Name='TabName';
+            Position=UDim2.new(0.241, 0,0.1, 0);
+            FontFace=Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+            Text='Normal';
+            TextColor3=Color3.new(148/255, 163/255, 184/255);
+            TextScaled=true;
+            Size=UDim2.new(0.759, 0,0.8, 0);
+            BackgroundTransparency=1;
+            Parent=NewSideBarTab;
         })
         local Icon=Make('ImageLabel',{
             Name='Icon';
-            Parent=NewSideBarTab;
+            ImageColor3=Color3.new(148/255, 163/255, 184/255);
+            Image='rbxassetid://90772598877161';
+            ScaleType=Enum.ScaleType.Pixelated;
             Position=UDim2.new(0.017, 0,0.167, 0);
             Size=UDim2.new(0.172, 0,0.667, 0);
+            Parent=NewSideBarTab;
         })
         NewSideBarTab.MouseButton1Click:Connect(function ()
             Active=not Active;
@@ -134,7 +209,6 @@ function Core:MakeWindow(Values)
                 SelectedTab=Tabs[G];
                 SelectTabEvent:Fire(Tabs[G])
             end
-
             local v1=g'TweenService':Create(Tabs[G],t(0.5,Enum.EasgingStyle.Quad),{Position=UDim2.new(Tabs[G].Position.X.Scale-1,0,Tabs[G].Position.Y.Scale,0)})
             SoundEffectsLoads[1]:Play();
             v1:Play()
