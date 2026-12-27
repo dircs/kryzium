@@ -2,7 +2,7 @@ local table=table;
 local typeof=typeof
 local getn=table.getn
 local loadstring=loadstring
-local g=function(x) return Game:GetService(x) end
+local g=function(x) return game:GetService(x) end
 local t=function(...)return TweenInfo.new(...) end;
 local tween=function(...)return g'TweenService':Create(...)end;
 --
@@ -38,8 +38,8 @@ function Core:MakeWindow(Values)
     assert(type(Values)=='table','First argument for MakeWindow expects a table for definition of its special properties')
     print('MakeWindow call')
     local Window={}
-    local Designer=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.Designer.lua')()
-    local Constants=loadstring(Game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.DesignerConstants.lua')();
+    local Designer=loadstring(game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.Designer.lua')()
+    local Constants=loadstring(game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.DesignerConstants.lua')();
     local RobloxFolder=Make('Folder',{
         Name='RobloxFolder',
         Parent=CoreGui
@@ -211,9 +211,9 @@ function Core:MakeWindow(Values)
                 SelectTabVisual:Fire(MainDetails)
             end
             --update
-            local gee=Tabs[G][1]
-            local uim=UDim2.new(gee.Position.X.Scale-1,0,gee.Position.Y.Scale,0)
-            local v1=g'TweenService':Create(gee,t(0.5,Enum.EasingStyle.Quad),{Position=uim})
+            local grid=Tabs[G][1]
+            local uim=UDim2.new(grid.Position.X.Scale - 1,0,grid.Position.Y.Scale,0)
+            local v1=tween(grid,t(0.5,Enum.EasingStyle.Quad),{Position=uim})
             SoundEffectsLoads[1]:Play();
             v1:Play()
         end)
