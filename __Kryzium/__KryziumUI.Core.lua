@@ -132,14 +132,16 @@ function Core:MakeWindow(Values)
             end
         end
         if secondary then
-            Designer['_Primary'].HudUX.NoTabs.Position=UDim2.new(Designer['_Primary'].HudUX.NoTabs.Position.X.Scale-1,0,Designer['_Primary'].HudUX.NoTabs.Position.Y.Scale,0)
             Hide()
+            Designer['_Primary'].HudUX.NoTabs.Position=UDim2.new(0.494, 0,0.541, 0)
             return
         end
         TabTable[1].Visible=true
         Hide()
-        local Anim=tween(TabTable[1],t(0.5,Enum.EasingStyle.Quad),{Position=UDim2.new(TabTable[2].X.Scale,TabTable[2].X.Offset,TabTable[2].Y.Scale,TabTable[2].Y.Offset)})
-        Anim:Play();
+        pcall(function (...)
+            local Anim=tween(TabTable[1],t(0.5,Enum.EasingStyle.Quad),{Position=UDim2.new(TabTable[2].X.Scale,TabTable[2].X.Offset,TabTable[2].Y.Scale,TabTable[2].Y.Offset)})
+            Anim:Play();
+        end)
     end)
     function Window.NewTab(V1)
         assert(type(V1)=='table','Window.NewTab() promise error: Generic reason. Make sure you use NewTab({...}) to define the properties')
@@ -168,7 +170,7 @@ function Core:MakeWindow(Values)
         local Line=Make('Frame',{
             Name='Line';
             Size=UDim2.new(0.1,0,1,0);
-            BackgroundColor3=Color3.new(1,0,0);
+            BackgroundColor3=Color3.fromRGB(255,0,0);
             BackgroundTransparency=1;
             Parent=MainDetails;
             ZIndex=-1
@@ -177,7 +179,7 @@ function Core:MakeWindow(Values)
             Name='Main';
             Position=UDim2.new(0.02, 0,0, 0);
             Size=UDim2.new(0.97, 0,1, 0);
-            BackgroundColor3=Color3.new(25/255, 12/255, 12/255);
+            BackgroundColor3=Color3.fromRGB(25, 12, 12);
             BackgroundTransparency=1;
             Parent=MainDetails;
         })
