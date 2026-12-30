@@ -138,7 +138,7 @@ function Core:MakeWindow(Values)
         end
         TabTable[1].Visible=true
         Hide()
-        local Anim=tween(TabTable[1],t(0.5,Enum.EasingStyle.Quad),{Position=TabTable[2].Position})
+        local Anim=tween(TabTable[1],t(0.5,Enum.EasingStyle.Quad),{Position=UDim2.new(TabTable[2].X.Scale,TabTable[2].X.Offset,TabTable[2].Y.Scale,TabTable[2].Y.Offset)})
         Anim:Play();
     end)
     function Window.NewTab(V1)
