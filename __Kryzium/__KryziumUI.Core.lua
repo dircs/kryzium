@@ -77,9 +77,9 @@ function Core:MakeWindow(Values)
         for _,Table in pairs(Tabs)do
             for _,obj in pairs(Table)do
                 if obj and typeof(obj)=='Instance' and obj.Name=='Tab' then
+                    local NormalColor=tween(obj.TabName,t(0.1),{TextColor3=Color3.fromRGB(148, 163, 184)})
                     for _, Objects in pairs(obj.MainDetails:GetChildren())do
                         local Fade=tween(Objects,t(0.4),{BackgroundTransparency=1})
-                        local NormalColor=tween(obj.TabName,t(0.1),{TextColor3=Color3.new(148/255, 163/255, 184/255)})
                         Fade:Play();
                         Fade.Completed:Once(function ()
                             NormalColor:Play();
@@ -88,7 +88,7 @@ function Core:MakeWindow(Values)
                 end
             end
         end
-        if not MainDetails then return end;
+        if not MainDetails then print('MainDetails') return end;
         local Line=MainDetails['Line'];
         local Main=MainDetails['Line'];
 
@@ -101,11 +101,11 @@ function Core:MakeWindow(Values)
 
         local Chart=tween(MainDetails.Parent['TabName'],t(0.1),{TextColor3=Color3.fromRGB(255,255,255)})
 
-        local TabAnim=tween(TabName,t(0.1),{Position=UDim2.new(TabName.Position.X.Scale+0.05,0,TabName.Position.Y.Scale,0)})
-        local TabAnimReverse=tween(TabName,t(0.1),{Position=UDim2.new(TabName.Position.X.Scale-0.05,0,TabName.Position.Y.Scale,0)})
+        local TabAnim=tween(TabName,t(0.1),{Position=UDim2.new(0.291, 0,0.1, 0)})
+        local TabAnimReverse=tween(TabName,t(0.1),{Position=UDim2.new(0.241, 0,0.1, 0)})
 
         local MainAnim=tween(Main,t(0.4),{BackgroundTransparency=1});
-
+        MainDetails.Visible=true;
         WhiteAnim:Play();
         TAnim:Play();
         MainAnim:Play()
@@ -114,6 +114,9 @@ function Core:MakeWindow(Values)
         WhiteAnim.Completed:Once(function ()
             TabAnimReverse:Play();
             BackAnim:Play()
+        end)
+        TabAnimReverse.Completed:Connect(function ()
+            MainDetails.Visible=false;
         end)
     end)
     SelectTabEvent.Event:Connect(function (TabTable,secondary)
