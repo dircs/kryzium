@@ -5,7 +5,7 @@ local loadstring=loadstring
 local g=function(x) return game:GetService(x) end
 local t=function(...)return TweenInfo.new(...) end;
 local tween=function(...)return g'TweenService':Create(...)end;
---
+
 local Core = {}
 
 local CoreGui=g('CoreGui')
@@ -37,7 +37,7 @@ end
 
 function Core:MakeWindow(Values)
     assert(type(Values)=='table','First argument for MakeWindow expects a table for definition of its special properties')
-    print('MakeWindow call')
+    
     local Window={}
     local Designer=loadstring(game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.Designer.lua')()
     local Constants=loadstring(game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.DesignerConstants.lua')();
@@ -53,7 +53,7 @@ function Core:MakeWindow(Values)
     Designer['_Primary']['_Header'].Frame.HeaderInner.HeaderCornerInner.BottomLeftRadius=UDim.new(0,0)
     Designer['_Primary']['_Header'].Frame.HeaderInner.HeaderCornerInner.BottomRightRadius=UDim.new(0,0)
     local Tabs={}
-    local SelectedTab--Tabs[num]: [1]> Instance; [2]> UDim2...
+    local SelectedTab--Tabs[num] (table): [1]> Instance; [2]> UDim2...
     local Parents={
         [1]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.DesignerConstants'});
         [2]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.EventSigners'});
@@ -108,20 +108,15 @@ function Core:MakeWindow(Values)
     end)
 
     SelectTabVisual.Event:Connect(function (MainDetails)
-        for _,Table in pairs(Tabs)do
-            for _,obj in pairs(Table)do
-                if obj and typeof(obj)=='Instance' and obj.Name=='Tab' then
-                    local Success,NormalColor=pcall(function()
-                        return tween(obj and obj:FindFirstChild'TabName',t(0.1),{TextColor3=Color3.fromRGB(148, 163, 184)})
-                    end)
-                    print(NormalColor,Success)
-                    for _, Objects in pairs(obj.MainDetails:GetChildren())do
-                        local Fade=tween(Objects,t(0.4),{BackgroundTransparency=1})
-                        Fade:Play();
-                        Fade.Completed:Once(function ()
-                            NormalColor:Play();
-                        end)
-                    end
+        for _,TableObject in pairs(Tabs)do
+            for _,Object in pairs(TableObject)do
+                if typeof(Object)=='Instance' and Object.Name=='Tab'then
+                    local NormalColor=g('TweenService'):Create(Object:FindFirstChild'TabName',TweenInfo.new(0.1,Enum.EasingStyle.Quad),{TextColor3=Color3.fromRGB(148, 163, 184)})
+                    local FadeMain=tween(Object:FindFirstChild'MainDetails'.Main,t(0.1),{BackgroundTransparency=1});
+                    local FadeLine=tween(Object:FindFirstChild'MainDetails'.Line,t(0.1),{BackgroundTransparency=1});
+                    FadeMain:Play();
+                    FadeLine:Play();
+                    NormalColor:Play()
                 end
             end
         end
