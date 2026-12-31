@@ -143,12 +143,14 @@ function Core:MakeWindow(Values)
         local TabAnim=tween(TabName,t(0.1),{Position=UDim2.new(0.291, 0,0.1, 0)})
         local TabAnimReverse=tween(TabName,t(0.1),{Position=UDim2.new(0.241, 0,0.1, 0)})
 
-        local MainAnim=tween(Main,t(0.4),{BackgroundTransparency=1});
+        local MainAnim=tween(Main,t(0.4),{BackgroundTransparency=0});
         WhiteAnim:Play();
-        TAnim:Play();
         MainAnim:Play()
         TabAnim:Play()
         Chart:Play();
+        MainAnim.Completed:Once(function ()
+            TAnim:Play();
+        end)
         WhiteAnim.Completed:Once(function ()
             TabAnimReverse:Play();
             BackAnim:Play()
