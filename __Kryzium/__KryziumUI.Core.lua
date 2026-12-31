@@ -9,6 +9,7 @@ local tween=function(...)return g'TweenService':Create(...)end;
 local Core = {}
 
 local CoreGui=g('CoreGui')
+local UserInputService=g'UserInputService'
 
 local Modify=function(cn,Table)
     assert(type(Table)=='table','internal error Second argument expects an Table but received nil')
@@ -73,6 +74,39 @@ function Core:MakeWindow(Values)
     local SelectTabVisual=Make('BindableEvent',{Name='SelectTabVisual',Parent=Parents[2]})
     Designer['_Primary'].ItemGrid.Parent=Parents[1]
     Constants.Parent=Parents[1]
+
+    local TS=Model[5];
+    local Drag=false;
+    local MousePos;
+    local FramePos;
+    local Frame=Designer['_Primary'];
+    local TWI=t(.09);
+    Designer['_Header'].InputBegan:Connect(function(Input)
+        if Input.UserInputType==Enum.UserInputType.MouseButton1 or Input.UserInputType==Enum.UserInputType.Touch then
+            Drag=true;
+            MousePos=Input.Position;
+            FramePos=Frame.Position;
+            Input.Changed:Connect(function()
+                if Input.UserInputState==Enum.UserInputState.End then
+                    Drag=false;
+                end
+            end)
+        end
+    end)
+    UserInputService.InputChanged:Connect(function(Input)
+        if Drag and(Input.UserInputType==Enum.UserInputType.MouseMovement or Input.UserInputType==Enum.UserInputType.Touch)then
+            local Delta=Input.Position-MousePos;
+            TS:Create(Frame,TWI,{
+                Position=UDim2.new(
+                    FramePos.X.Scale,
+                    FramePos.X.Offset+Delta.X,
+                    FramePos.Y.Scale,
+                    FramePos.Y.Offset+Delta.Y
+                )
+            }):Play();
+        end
+    end)
+
     SelectTabVisual.Event:Connect(function (MainDetails)
         for _,Table in pairs(Tabs)do
             for _,obj in pairs(Table)do
@@ -94,7 +128,7 @@ function Core:MakeWindow(Values)
 
         local TabName=MainDetails.Parent['TabName'];
 
-        local Color=Line.BackgroundColor3
+        local Color=Line.TextColor3
         local WhiteAnim=tween(Line,t(0.2),{BackgroundColor3=Color3.fromRGB(255,255,255)});
         local BackAnim=tween(Line,t(0.2),{BackgroundColor3=Color});
         local TAnim=tween(Line,t(0.4),{BackgroundTransparency=0});
@@ -105,7 +139,6 @@ function Core:MakeWindow(Values)
         local TabAnimReverse=tween(TabName,t(0.1),{Position=UDim2.new(0.241, 0,0.1, 0)})
 
         local MainAnim=tween(Main,t(0.4),{BackgroundTransparency=1});
-        MainDetails.Visible=true;
         WhiteAnim:Play();
         TAnim:Play();
         MainAnim:Play()
@@ -115,9 +148,9 @@ function Core:MakeWindow(Values)
             TabAnimReverse:Play();
             BackAnim:Play()
         end)
-        TabAnimReverse.Completed:Connect(function ()
-            MainDetails.Visible=false;
-        end)
+        -- TabAnimReverse.Completed:Connect(function ()
+        --     MainDetails.Visible=false;
+        -- end)
     end)
     SelectTabEvent.Event:Connect(function (TabTable,secondary)
         --1.228, 0,0.097, 0
@@ -183,6 +216,14 @@ function Core:MakeWindow(Values)
             BackgroundTransparency=1;
             Parent=MainDetails;
         })
+        local RadiusLine=Make('UICorner',{
+            CornerRadius=UDim.new(0,5);
+            Parent=Line
+        })
+        local RadiusMain=Make('UICorner',{
+            CornerRadius=UDim.new(0,5);
+            Parent=Main
+        })
         local TabName=Make('TextLabel',{
             Name='TabName';
             Position=UDim2.new(0.241, 0,0.1, 0);
@@ -228,7 +269,7 @@ function Core:MakeWindow(Values)
                 warn('Unidentified object',grid,typeof(grid))
             end
         end)
-        Tabs[G+1]=NewSideBarTab
+        Tabs[G][#Tabs[G]+1]=NewSideBarTab
         NewSideBarTab.Parent=Designer['_Primary']._SideBar.ScrollingFrame
         return NewTab;
     end
