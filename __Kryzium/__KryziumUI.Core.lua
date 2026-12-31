@@ -84,7 +84,20 @@ function Core:MakeWindow(Values)
     local FramePos;
     local Frame=Designer['_Primary'];
     local TWI=t(.09);
-    
+    local function safeTween(inst, info, props, tag)
+        if typeof(inst) ~= "Instance" then
+            warn(string.format("[safeTween:%s] Esperava Instance, veio %s (%s)", tostring(tag), typeof(inst), tostring(inst)))
+            return nil
+        end
+        local ok, result = pcall(function()
+            return TweenService:Create(inst, info, props)
+        end)
+        if not ok then
+            warn(string.format("[safeTween:%s] Falha no Create em %s: %s", tostring(tag), inst:GetFullName(), tostring(result)))
+            return nil
+        end
+        return result
+    end
     Frame['_Header'].InputBegan:Connect(function(Input)
         if Input.UserInputType==Enum.UserInputType.MouseButton1 or Input.UserInputType==Enum.UserInputType.Touch then
             Drag=true;
@@ -133,10 +146,10 @@ function Core:MakeWindow(Values)
                             }):Play()
                         end
                         if mainFrame and mainFrame:IsA("GuiObject") then
-                            tween(mainFrame, t(0.1), { BackgroundTransparency = 1 }):Play()
+                            safeTween(mainFrame, t(0.1), { BackgroundTransparency = 1 }):Play()
                         end
                         if lineFrame and lineFrame:IsA("GuiObject") then
-                            tween(lineFrame, t(0.1), { BackgroundTransparency = 1 }):Play()
+                            safeTween(lineFrame, t(0.1), { BackgroundTransparency = 1 }):Play()
                         end
                     end)
                     if not ok then
