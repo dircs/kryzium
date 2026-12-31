@@ -75,7 +75,6 @@ function Core:MakeWindow(Values)
     Designer['_Primary'].ItemGrid.Parent=Parents[1]
     Constants.Parent=Parents[1]
 
-    local TS=Model[5];
     local Drag=false;
     local MousePos;
     local FramePos;
@@ -96,7 +95,7 @@ function Core:MakeWindow(Values)
     UserInputService.InputChanged:Connect(function(Input)
         if Drag and(Input.UserInputType==Enum.UserInputType.MouseMovement or Input.UserInputType==Enum.UserInputType.Touch)then
             local Delta=Input.Position-MousePos;
-            TS:Create(Frame,TWI,{
+            tween(Frame,TWI,{
                 Position=UDim2.new(
                     FramePos.X.Scale,
                     FramePos.X.Offset+Delta.X,
