@@ -112,10 +112,10 @@ function Core:MakeWindow(Values)
             for _,obj in pairs(Table)do
                 if obj and typeof(obj)=='Instance' and obj.Name=='Tab' then
                     local NormalColor=tween(
-                        obj:FindFirstChild'TabName',
+                        obj and obj:FindFirstChild'TabName',
                         t(0.1),
-                        {}
-                    )--TextColor3=Color3.fromRGB(148, 163, 184)
+                        {TextColor3=Color3.fromRGB(148, 163, 184)}
+                    )
                     for _, Objects in pairs(obj.MainDetails:GetChildren())do
                         local Fade=tween(Objects,t(0.4),{BackgroundTransparency=1})
                         Fade:Play();
