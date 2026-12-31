@@ -80,7 +80,8 @@ function Core:MakeWindow(Values)
     local FramePos;
     local Frame=Designer['_Primary'];
     local TWI=t(.09);
-    Designer['_Header'].InputBegan:Connect(function(Input)
+    --Update123
+    Frame['_Header'].InputBegan:Connect(function(Input)
         if Input.UserInputType==Enum.UserInputType.MouseButton1 or Input.UserInputType==Enum.UserInputType.Touch then
             Drag=true;
             MousePos=Input.Position;
