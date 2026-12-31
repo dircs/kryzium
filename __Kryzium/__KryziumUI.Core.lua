@@ -35,6 +35,10 @@ local Clone=function (v,modifyOptional)
     return v:Clone()
 end
 
+local GetObject=function(Object,Name)
+    return Object:WaitForChild(tostring(Name))
+end;
+
 function Core:MakeWindow(Values)
     assert(type(Values)=='table','First argument for MakeWindow expects a table for definition of its special properties')
     
@@ -110,15 +114,16 @@ function Core:MakeWindow(Values)
     SelectTabVisual.Event:Connect(function (MainDetails)
         for _,TableObject in pairs(Tabs)do
             for _,Object in pairs(TableObject)do
-                if typeof(Object)=='Instance' and Object.Name=='Tab'then
-                    -- local NormalColor=g('TweenService'):Create(Object:WaitForChild'TabName',TweenInfo.new(0.1,Enum.EasingStyle.Quad),{TextColor3=Color3.fromRGB(148, 163, 184)})
-                    local FadeMain=tween(Make('Frame',{Parent=g('StarterGui')}),t(0.1),{BackgroundTransparency=1});
-                    local FadeLine=tween(Make('Frame',{Parent=g('StarterGui')}),t(0.1),{BackgroundTransparency=1});
-                    -- local FadeMain=tween(Object:WaitForChild'MainDetails'.Main,t(0.1),{BackgroundTransparency=1});
-                    -- local FadeLine=tween(Object:WaitForChild'MainDetails'.Line,t(0.1),{BackgroundTransparency=1});
-                    FadeMain:Play();
-                    FadeLine:Play();
-                    -- NormalColor:Play()
+                if typeof(Object)=='Instance' and Object:IsA'TextLabel' and Object.Name=='Tab' then
+                    local s,e=pcall(function ()
+                        local NormalColor=g('TweenService'):Create(GetObject(Object,'TabName'),TweenInfo.new(0.1,Enum.EasingStyle.Quad),{TextColor3=Color3.fromRGB(148, 163, 184)})
+                        local FadeMain=tween(GetObject(Object.MainDetails,'Main'),t(0.1),{BackgroundTransparency=1});
+                        local FadeLine=tween(GetObject(Object.MainDetails,'Line'),t(0.1),{BackgroundTransparency=1});
+                        FadeMain:Play();
+                        FadeLine:Play();
+                        NormalColor:Play()
+                    end)
+                    print(s..': '..e)
                 end
             end
         end
