@@ -108,42 +108,25 @@ function Core:MakeWindow(Values)
     end)
 
     SelectTabVisual.Event:Connect(function (MainDetails)
-        for _, TableObject in pairs(Tabs) do
-            if type(TableObject) ~= "table" then
-                continue
-            end
-            for _, Object in pairs(TableObject) do
-                if typeof(Object) == "Instance" and Object.Name == "Tab" then
-                    local tabName = Object:FindFirstChild("TabName")
-                    local mainDetails = Object:FindFirstChild("MainDetails")
-                    local mainFrame = mainDetails and mainDetails:FindFirstChild("Main")
-                    local lineFrame = mainDetails and mainDetails:FindFirstChild("Line")
-                    if tabName and tabName:IsA("TextLabel") then
-                        local NormalColor = game:GetService("TweenService"):Create(
-                            tabName,
-                            TweenInfo.new(0.1, Enum.EasingStyle.Quad),
-                            { TextColor3 = Color3.fromRGB(148, 163, 184) }
-                        )
-                        NormalColor:Play()
-                    end
-                    if mainFrame and mainFrame:IsA("GuiObject") then
-                        local FadeMain = tween(mainFrame, t(0.1), { BackgroundTransparency = 1 })
-                        FadeMain:Play()
-                    end
-                    if lineFrame and lineFrame:IsA("GuiObject") then
-                        local FadeLine = tween(lineFrame, t(0.1), { BackgroundTransparency = 1 })
-                        FadeLine:Play()
-                    end
+        for _,TableObject in pairs(Tabs)do
+            for _,Object in pairs(TableObject)do
+                if typeof(Object)=='Instance' and Object.Name=='Tab'then
+                    local NormalColor=g('TweenService'):Create(Object:WaitForChild'TabName',TweenInfo.new(0.1,Enum.EasingStyle.Quad),{TextColor3=Color3.fromRGB(148, 163, 184)})
+                    local FadeMain=tween(Object:WaitForChild'MainDetails'.Main,t(0.1),{BackgroundTransparency=1});
+                    local FadeLine=tween(Object:WaitForChild'MainDetails'.Line,t(0.1),{BackgroundTransparency=1});
+                    FadeMain:Play();
+                    FadeLine:Play();
+                    NormalColor:Play()
                 end
             end
         end
         if not MainDetails then print('MainDetails') return end;
         local Line=MainDetails['Line'];
-        local Main=MainDetails['Line'];
+        local Main=MainDetails['Main'];
 
         local TabName=MainDetails.Parent['TabName'];
 
-        local Color=Line.TextColor3
+        local Color=Line.BackgroundColor3
         local WhiteAnim=tween(Line,t(0.2),{BackgroundColor3=Color3.fromRGB(255,255,255)});
         local BackAnim=tween(Line,t(0.2),{BackgroundColor3=Color});
         local TAnim=tween(Line,t(0.4),{BackgroundTransparency=0});
