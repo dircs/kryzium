@@ -114,8 +114,8 @@ function Core:MakeWindow(Values)
                     local NormalColor=tween(
                         obj:FindFirstChild'TabName',
                         t(0.1),
-                        {TextColor3=Color3.fromRGB(148, 163, 184)}
-                    )
+                        {}
+                    )--TextColor3=Color3.fromRGB(148, 163, 184)
                     for _, Objects in pairs(obj.MainDetails:GetChildren())do
                         local Fade=tween(Objects,t(0.4),{BackgroundTransparency=1})
                         Fade:Play();
