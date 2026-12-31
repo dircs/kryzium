@@ -112,7 +112,7 @@ function Core:MakeWindow(Values)
             for _,obj in pairs(Table)do
                 if obj and typeof(obj)=='Instance' and obj.Name=='Tab' then
                     local NormalColor=tween(
-                        obj.TabName,
+                        nil,
                         t(0.1),
                         {TextColor3=Color3.fromRGB(148, 163, 184)}
                     )
