@@ -90,7 +90,7 @@ function Core:MakeWindow(Values)
             return nil
         end
         local ok, result = pcall(function()
-            return TweenService:Create(inst, info, props)
+            return g('TweenService'):Create(inst, info, props)
         end)
         if not ok then
             warn(string.format("[safeTween:%s] Falha no Create em %s: %s", tostring(tag), inst:GetFullName(), tostring(result)))
