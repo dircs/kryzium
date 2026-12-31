@@ -111,6 +111,7 @@ function Core:MakeWindow(Values)
         for _,Table in pairs(Tabs)do
             for _,obj in pairs(Table)do
                 if obj and typeof(obj)=='Instance' and obj.Name=='Tab' then
+                    print(typeof(obj.TabName))
                     local NormalColor=tween(
                         nil,
                         t(0.1),
