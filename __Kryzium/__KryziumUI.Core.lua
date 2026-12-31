@@ -133,7 +133,7 @@ function Core:MakeWindow(Values)
 
         local TabName=MainDetails.Parent['TabName'];
 
-        local Color=Line.BackgroundColor3
+        local Color=Color3.fromRGB(255,0,0)--Line.BackgroundColor3
         local WhiteAnim=tween(Line,t(0.2),{BackgroundColor3=Color3.fromRGB(255,255,255)});
         local BackAnim=tween(Line,t(0.2),{BackgroundColor3=Color});
         local TAnim=tween(Line,t(0.4),{BackgroundTransparency=0});
