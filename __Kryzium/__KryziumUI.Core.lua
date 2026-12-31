@@ -111,12 +111,14 @@ function Core:MakeWindow(Values)
         for _,TableObject in pairs(Tabs)do
             for _,Object in pairs(TableObject)do
                 if typeof(Object)=='Instance' and Object.Name=='Tab'then
-                    local NormalColor=g('TweenService'):Create(Object:WaitForChild'TabName',TweenInfo.new(0.1,Enum.EasingStyle.Quad),{TextColor3=Color3.fromRGB(148, 163, 184)})
-                    local FadeMain=tween(Object:WaitForChild'MainDetails'.Main,t(0.1),{BackgroundTransparency=1});
-                    local FadeLine=tween(Object:WaitForChild'MainDetails'.Line,t(0.1),{BackgroundTransparency=1});
+                    -- local NormalColor=g('TweenService'):Create(Object:WaitForChild'TabName',TweenInfo.new(0.1,Enum.EasingStyle.Quad),{TextColor3=Color3.fromRGB(148, 163, 184)})
+                    local FadeMain=tween(Make('Frame',{Parent=g('StarterGui')}),t(0.1),{BackgroundTransparency=1});
+                    local FadeLine=tween(Make('Frame',{Parent=g('StarterGui')}),t(0.1),{BackgroundTransparency=1});
+                    -- local FadeMain=tween(Object:WaitForChild'MainDetails'.Main,t(0.1),{BackgroundTransparency=1});
+                    -- local FadeLine=tween(Object:WaitForChild'MainDetails'.Line,t(0.1),{BackgroundTransparency=1});
                     FadeMain:Play();
                     FadeLine:Play();
-                    NormalColor:Play()
+                    -- NormalColor:Play()
                 end
             end
         end
