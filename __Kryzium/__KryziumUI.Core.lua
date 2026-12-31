@@ -111,50 +111,73 @@ function Core:MakeWindow(Values)
         end
     end)
 
-    SelectTabVisual.Event:Connect(function (MainDetails)
-        for _,TableObject in pairs(Tabs)do
-            for _,Object in pairs(TableObject)do
-                if typeof(Object)=='Instance' and Object:IsA'TextLabel' and Object.Name=='Tab' then
-                    local s,e=pcall(function ()
-                        local NormalColor=g('TweenService'):Create(GetObject(Object,'TabName'),TweenInfo.new(0.1,Enum.EasingStyle.Quad),{TextColor3=Color3.fromRGB(148, 163, 184)})
-                        local FadeMain=tween(GetObject(Object.MainDetails,'Main'),t(0.1),{BackgroundTransparency=1});
-                        local FadeLine=tween(GetObject(Object.MainDetails,'Line'),t(0.1),{BackgroundTransparency=1});
-                        FadeMain:Play();
-                        FadeLine:Play();
-                        NormalColor:Play()
+    SelectTabVisual.Event:Connect(function(MainDetails)
+        local selectedTabButton = MainDetails and MainDetails.Parent
+        for _, TableObject in pairs(Tabs) do
+            if type(TableObject) ~= "table" then
+                continue
+            end
+            for _, Object in pairs(TableObject) do
+                if typeof(Object) == "Instance" and Object:IsA("GuiObject") and Object.Name == "Tab" then
+                    local ok, err = pcall(function()
+                        local tabDetails = Object:FindFirstChild("MainDetails")
+                        local tabName = Object:FindFirstChild("TabName")
+                        local mainFrame = tabDetails and tabDetails:FindFirstChild("Main")
+                        local lineFrame = tabDetails and tabDetails:FindFirstChild("Line")
+                        if Object == selectedTabButton then
+                            return
+                        end
+                        if tabName and tabName:IsA("TextLabel") then
+                            tween(tabName, t(0.1, Enum.EasingStyle.Quad), {
+                                TextColor3 = Color3.fromRGB(148, 163, 184)
+                            }):Play()
+                        end
+                        if mainFrame and mainFrame:IsA("GuiObject") then
+                            tween(mainFrame, t(0.1), { BackgroundTransparency = 1 }):Play()
+                        end
+                        if lineFrame and lineFrame:IsA("GuiObject") then
+                            tween(lineFrame, t(0.1), { BackgroundTransparency = 1 }):Play()
+                        end
                     end)
-                    print(s..': '..e)
+                    if not ok then
+                        warn("[SelectTabVisual reset]", err)
+                    end
                 end
             end
         end
-        if not MainDetails then print('MainDetails') return end;
-        local Line=MainDetails['Line'];
-        local Main=MainDetails['Main'];
+        if not MainDetails then
+            return
+        end
+        local Line = MainDetails:FindFirstChild("Line")
+        local Main = MainDetails:FindFirstChild("Main")
+        local TabName = selectedTabButton and selectedTabButton:FindFirstChild("TabName")
+        if Line and Line:IsA("GuiObject") then
+            local AccentColor = Color3.fromRGB(255, 0, 0)
+            local WhiteAnim = tween(Line, t(0.2), { BackgroundColor3 = Color3.fromRGB(255, 255, 255) })
+            local BackAnim = tween(Line, t(0.2), { BackgroundColor3 = AccentColor })
+            local ShowLine = tween(Line, t(0.25), { BackgroundTransparency = 0 })
+            ShowLine:Play()
+            WhiteAnim:Play()
+            WhiteAnim.Completed:Once(function()
+                if SelectedTab and SelectedTab[#SelectedTab] == selectedTabButton then
+                    BackAnim:Play()
+                end
+            end)
+        end
+        if Main and Main:IsA("GuiObject") then
+            tween(Main, t(0.25), { BackgroundTransparency = 0.5 }):Play()
+        end
+        if TabName and TabName:IsA("TextLabel") then
+            local DefaultPos = UDim2.new(0.241, 0, 0.1, 0)
+            local BumpPos = UDim2.new(0.291, 0, 0.1, 0)
 
-        local TabName=MainDetails.Parent['TabName'];
-
-        local Color=Color3.fromRGB(255,0,0)--Line.BackgroundColor3
-        local WhiteAnim=tween(Line,t(0.2),{BackgroundColor3=Color3.fromRGB(255,255,255)});
-        local BackAnim=tween(Line,t(0.2),{BackgroundColor3=Color});
-        local TAnim=tween(Line,t(0.4),{BackgroundTransparency=0});
-
-        local Chart=tween(MainDetails.Parent['TabName'],t(0.1),{TextColor3=Color3.fromRGB(255,255,255)})
-
-        local TabAnim=tween(TabName,t(0.1),{Position=UDim2.new(0.291, 0,0.1, 0)})
-        local TabAnimReverse=tween(TabName,t(0.1),{Position=UDim2.new(0.241, 0,0.1, 0)})
-
-        local MainAnim=tween(Main,t(0.4),{BackgroundTransparency=0});
-        WhiteAnim:Play();
-        MainAnim:Play()
-        TabAnim:Play()
-        Chart:Play();
-        MainAnim.Completed:Once(function ()
-            TAnim:Play();
-        end)
-        WhiteAnim.Completed:Once(function ()
-            TabAnimReverse:Play();
-            BackAnim:Play()
-        end)
+            tween(TabName, t(0.1), { TextColor3 = Color3.fromRGB(255, 255, 255) }):Play()
+            local TabAnim = tween(TabName, t(0.1), { Position = BumpPos })
+            TabAnim:Play()
+            TabAnim.Completed:Once(function()
+                tween(TabName, t(0.1), { Position = DefaultPos }):Play()
+            end)
+        end
     end)
     SelectTabEvent.Event:Connect(function (TabTable,secondary)
         --1.228, 0,0.097, 0
