@@ -80,7 +80,7 @@ function Core:MakeWindow(Values)
     local FramePos;
     local Frame=Designer['_Primary'];
     local TWI=t(.09);
-    --Update123
+    
     Frame['_Header'].InputBegan:Connect(function(Input)
         if Input.UserInputType==Enum.UserInputType.MouseButton1 or Input.UserInputType==Enum.UserInputType.Touch then
             Drag=true;
@@ -111,7 +111,11 @@ function Core:MakeWindow(Values)
         for _,Table in pairs(Tabs)do
             for _,obj in pairs(Table)do
                 if obj and typeof(obj)=='Instance' and obj.Name=='Tab' then
-                    local NormalColor=tween(obj.TabName,t(0.1),{TextColor3=Color3.fromRGB(148, 163, 184)})
+                    local NormalColor=tween(
+                        obj.TabName,
+                        t(0.1),
+                        {TextColor3=Color3.fromRGB(148, 163, 184)}
+                    )
                     for _, Objects in pairs(obj.MainDetails:GetChildren())do
                         local Fade=tween(Objects,t(0.4),{BackgroundTransparency=1})
                         Fade:Play();
@@ -148,9 +152,6 @@ function Core:MakeWindow(Values)
             TabAnimReverse:Play();
             BackAnim:Play()
         end)
-        -- TabAnimReverse.Completed:Connect(function ()
-        --     MainDetails.Visible=false;
-        -- end)
     end)
     SelectTabEvent.Event:Connect(function (TabTable,secondary)
         --1.228, 0,0.097, 0
@@ -256,7 +257,7 @@ function Core:MakeWindow(Values)
                 SelectTabEvent:Fire(Tabs[G])
                 SelectTabVisual:Fire(MainDetails)
             end
-            --update
+            
             local grid=Tabs[G][1]
             if typeof(grid)=='Instance' and grid:IsA'GuiObject' then
                 pcall(function (...)
