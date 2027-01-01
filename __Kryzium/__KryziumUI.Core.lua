@@ -174,16 +174,21 @@ function Core:MakeWindow(Values)
     end)
     SelectTabEvent.Event:Connect(function (TabTable,secondary)
         local function Hide()
-            for _,v in pairs(Tabs)do
-                for i,a in pairs(v)do
-                    if typeof(i)=='Instance' and i.Name~='Tab' then
-                        local Anim=tween(i,t(1),{Position=UDim2.new(1.228, 0,0.097, 0)})
-                        Anim:Play()
-                    end
+            for _,v in pairs(Designer['_Primary'].HudUX:GetChildren())do
+                if v:IsA'ScrollingFrame' then
+                    PlayTween(v,t(1),{Position=UDim2.new(1.228,0,0.097,0)})
                 end
             end
+            -- for _,v in pairs(Tabs)do
+            --     for i,a in pairs(v)do
+            --         if typeof(i)=='Instance' and i.Name~='Tab' then
+            --             local Anim=tween(i,t(1),{Position=UDim2.new(1.228, 0,0.097, 0)})
+            --             Anim:Play()
+            --         end
+            --     end
+            -- end
         end
-        if secondary then
+        if not secondary then
             Hide()
             Designer['_Primary'].HudUX.NoTabs.Position=UDim2.new(0.494, 0,0.541, 0)
             return
@@ -289,7 +294,7 @@ function Core:MakeWindow(Values)
             Active=not Active;
             if Active==true then
                 SelectedTab=Tabs[G];
-                SelectTabEvent:Fire(Tabs[G])
+                SelectTabEvent:Fire(Tabs[G],true)
                 SelectTabVisual:Fire()
                 ShowTab(MainDetails)
                 for i=1, 4 do
@@ -298,7 +303,7 @@ function Core:MakeWindow(Values)
                 end;
             elseif Active==false then
                 SelectedTab=Tabs[G];
-                SelectTabEvent:Fire(Tabs[G])
+                SelectTabEvent:Fire(Tabs[G],false)
                 SelectTabVisual:Fire()
                 ShowTab(MainDetails)
                 for i=1, 4 do
