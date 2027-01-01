@@ -194,6 +194,14 @@ function Core:MakeWindow(Values)
             Anim:Play();
         end)
     end)
+    local CanSearch=false
+    Designer['_Primary'].Search.MouseButton1Click:Connect(function ()
+        if CanSearch==true then
+            PlayTween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(14.048, 100,1, 0)})
+        else
+            PlayTween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(-4.95925283, 100, 1, 0)})
+        end
+    end)
     function Window.NewTab(...)
         local packed={...}
         if getn(packed)==0 then return end
@@ -216,6 +224,7 @@ function Core:MakeWindow(Values)
         local RadiusMain=Make('UICorner',{CornerRadius=UDim.new(0,5);Parent=Main})
         local TabName=Make('TextLabel',{Name='TabName';Position=UDim2.new(0.241, 0,0.1, 0);FontFace=Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal);Text='Normal';TextColor3=Color3.fromRGB(148, 163, 184);TextScaled=true;Size=UDim2.new(0.759, 0,0.8, 0);BackgroundTransparency=1;Parent=NewSideBarTab;})
         local Icon=Make('ImageLabel',{Name='Icon';ImageColor3=Color3.fromRGB(148, 163, 184);BackgroundTransparency=1;Image='rbxassetid://90772598877161';ResampleMode=Enum.ResamplerMode.Pixelated;Position=UDim2.new(0.017, 0,0.167, 0);Size=UDim2.new(0.172, 0,0.667, 0);Parent=NewSideBarTab;})
+        
         NewSideBarTab.MouseButton1Click:Connect(function ()
             Active=not Active;
             if Active==true then
