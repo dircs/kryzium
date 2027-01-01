@@ -128,7 +128,7 @@ function Core:MakeWindow(Values)
                 local LineTween,MainTween=
                     tween(Line,t(0.1),{BackgroundTransparency=1}),
                     tween(Main,t(0.1),{BackgroundTransparency=1});
-
+                print(LineTween,MainTween)
                 LineTween:Play();
                 MainTween:Play();
             end
