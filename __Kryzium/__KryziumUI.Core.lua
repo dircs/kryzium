@@ -165,7 +165,7 @@ function Core:MakeWindow(Values)
         for _,v in pairs(Designer['_Primary']._SideBar.ScrollingFrame:GetChildren())do
             if v:IsA'TextButton' then
                 local MainDetails=v.MainDetails;
-                local Line,Main,TabName=MainDetails.Line,MainDetails.Main,v.TabName;
+                local Line,Main=MainDetails.Line,MainDetails.Main;
                 PlayTween(Line,t(0.1),{BackgroundTransparency=1})
                 PlayTween(Main,t(0.1),{BackgroundTransparency=1})
             end
