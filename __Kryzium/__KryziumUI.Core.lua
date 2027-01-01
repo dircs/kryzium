@@ -114,7 +114,7 @@ function Core:MakeWindow(Values)
     UserInputService.InputChanged:Connect(function(Input)
         if Drag and(Input.UserInputType==Enum.UserInputType.MouseMovement or Input.UserInputType==Enum.UserInputType.Touch)then
             local Delta=Input.Position-MousePos;
-            tween(Frame,t(0.5,Enum.EasingStyle.Quad),{
+            tween(Frame,t(0.9,Enum.EasingStyle.Quad),{
                 Position=UDim2.new(
                     FramePos.X.Scale,
                     FramePos.X.Offset+Delta.X,
