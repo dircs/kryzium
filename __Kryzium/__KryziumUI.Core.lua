@@ -151,6 +151,7 @@ function Core:MakeWindow(Values)
         MainAnim:Play()
         TabAnim:Play()
         Chart:Play();
+        PlayTween(Main,t(0.4),{BackgroundTransparency=0})
         MainAnim.Completed:Once(function ()
             TAnim:Play();
         end)
