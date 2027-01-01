@@ -196,6 +196,7 @@ function Core:MakeWindow(Values)
     end)
     local CanSearch=false
     Designer['_Primary'].Search.MouseButton1Click:Connect(function ()
+        print('Clicked.')
         if CanSearch==true then
             Designer['_Primary'].Search.Frame.Visible=true
             PlayTween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(14.048, 100,1, 0)})
