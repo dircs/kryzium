@@ -310,6 +310,7 @@ function Core:MakeWindow(Values)
                 SelectedTab=Tabs[G];
                 SelectTabEvent:Fire(Tabs[G],false)
                 SelectTabVisual:Fire()
+                --'Update'
                 PlayTween(Main,t(0.4),{BackgroundTransparency=1});
                 PlayTween(Line,t(0.4),{BackgroundTransparency=1});
                 Designer['_Primary'].HudUX.NoTabs.Position=UDim2.new(0.494, 0,0.541, 0)
