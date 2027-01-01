@@ -9,6 +9,7 @@ local TweenInfo=TweenInfo
 local Font=Font
 local Instance=Instance
 local game=game;
+local task=task
 local loadstring=loadstring
 local g=function(x) return game:GetService(x) end
 local t=function(...)return TweenInfo.new(...) end;
@@ -266,7 +267,7 @@ function Core:MakeWindow(Values)
         if getn(packed)==0 then return end
         assert(type(packed[1])=='table','Window.NewTab() promise error: Generic reason. Make sure you use NewTab({...}) to define the properties')
         local NewTab={}
-        local G=table.getn(Tabs)+1
+        local G=getn(Tabs)+1
         local Active=false;
         Tabs[G] = {
             [1]=Clone(Parents[1]['ItemGrid'],{
@@ -296,6 +297,10 @@ function Core:MakeWindow(Values)
                 SelectTabEvent:Fire(Tabs[G])
                 SelectTabVisual:Fire()
                 ShowTab(MainDetails)
+                for i=1, 4 do
+                    MainDetails.Main.BackgroundTransparency=0
+                    task.wait(0.1)
+                end;
             end
             local grid=Tabs[G][1]
             if typeof(grid)=='Instance' and grid:IsA'GuiObject' then
