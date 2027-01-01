@@ -197,9 +197,12 @@ function Core:MakeWindow(Values)
     local CanSearch=false
     Designer['_Primary'].Search.MouseButton1Click:Connect(function ()
         if CanSearch==true then
+            Designer['_Primary'].Search.Frame.Visible=true
             PlayTween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(14.048, 100,1, 0)})
         else
-            PlayTween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(-4.95925283, 100, 1, 0)})
+            PlayTween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(-4.95925283, 100, 1, 0)}).Completed:Once(function ()
+                Designer['_Primary'].Search.Frame.Visible=false;
+            end)
         end
     end)
     function Window.NewTab(...)
