@@ -292,6 +292,10 @@ function Core:MakeWindow(Values)
                 SelectTabEvent:Fire(Tabs[G])
                 SelectTabVisual:Fire()
                 ShowTab(MainDetails)
+                for i=1, 4 do
+                    MainDetails.Main.BackgroundTransparency=0
+                    task.wait(0.1)
+                end;
             elseif Active==false then
                 SelectedTab=Tabs[G];
                 SelectTabEvent:Fire(Tabs[G])
