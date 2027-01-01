@@ -198,12 +198,18 @@ function Core:MakeWindow(Values)
     local Boxes=false;
     Designer['_Primary'].Search.MouseButton1Click:Connect(function ()
         CanSearch=not CanSearch
+        tween(Designer['_Primary'].Info.UIShadow,t(0.5),{Transparency=1}):Play()
+        tween(Designer['_Primary'].Git.UIShadow,t(0.5),{Transparency=1}):Play()
+        Designer['_Primary'].Info.InfoBox.Visible=false;
+        Designer['_Primary'].Git.InfoBox.Visible=false;
         if CanSearch==true then
             Designer['_Primary'].Search.Frame.Visible=true
+            tween(Designer['_Primary'].Search.UIShadow,t(0.5),{Transparency=0.5}):Play()
             tween(Designer['_Primary'].Search.Frame,t(0.5),{Position=UDim2.new(-20.441, 0,0, 0)}):Play()
             tween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(14.048, 100,1, 0)}):Play()
             tween(Designer['_Primary'].Search.Frame.TextBox,t(0.5),{TextTransparency=0}):Play()
         else
+            tween(Designer['_Primary'].Search.UIShadow,t(0.5),{Transparency=1}):Play()
             local Close,Close2=tween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(-4.95925283, 100, 1, 0)}),tween(Designer['_Primary'].Search.Frame,t(0.5),{Position=UDim2.new(-1.391, 0,0, 0)})
             tween(Designer['_Primary'].Search.Frame.TextBox,t(0.5),{TextTransparency=1}):Play()
             Close2:Play()
@@ -217,24 +223,42 @@ function Core:MakeWindow(Values)
         Boxes=not Boxes
         Designer['_Primary'].Info.InfoBox.Visible=false;
         Designer['_Primary'].Git.InfoBox.Visible=Boxes
+        tween(Designer['_Primary'].Info.UIShadow,t(0.5),{Transparency=1}):Play()
+        tween(Designer['_Primary'].Search.UIShadow,t(0.5),{Transparency=1}):Play()
         if Boxes==true then
             Designer['_Primary'].Git.UIShadow.Enabled=true;
             Designer['_Primary'].Git.UIShadow.Transparency=0
             tween(Designer['_Primary'].Git.UIShadow,t(0.5),{Transparency=0.5}):Play()
         elseif Boxes==false then
             tween(Designer['_Primary'].Git.UIShadow,t(0.5),{Transparency=1}):Play()
+            local Close,Close2=tween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(-4.95925283, 100, 1, 0)}),tween(Designer['_Primary'].Search.Frame,t(0.5),{Position=UDim2.new(-1.391, 0,0, 0)})
+            tween(Designer['_Primary'].Search.Frame.TextBox,t(0.5),{TextTransparency=1}):Play()
+            Close2:Play()
+            Close:Play()
+            Close.Completed:Once(function ()
+                Designer['_Primary'].Search.Frame.Visible=false;
+            end)
         end
     end)
     Designer['_Primary'].Info.MouseButton1Click:Connect(function ()
         Boxes=not Boxes
         Designer['_Primary'].Info.InfoBox.Visible=Boxes;
         Designer['_Primary'].Git.InfoBox.Visible=false
+        tween(Designer['_Primary'].Git.UIShadow,t(0.5),{Transparency=1}):Play()
+        tween(Designer['_Primary'].Search.UIShadow,t(0.5),{Transparency=1}):Play()
         if Boxes==true then
             Designer['_Primary'].Info.UIShadow.Enabled=true;
             Designer['_Primary'].Info.UIShadow.Transparency=0
             tween(Designer['_Primary'].Info.UIShadow,t(0.5),{Transparency=0.5}):Play()
         elseif Boxes==false then
             tween(Designer['_Primary'].Info.UIShadow,t(0.5),{Transparency=1}):Play()
+            local Close,Close2=tween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(-4.95925283, 100, 1, 0)}),tween(Designer['_Primary'].Search.Frame,t(0.5),{Position=UDim2.new(-1.391, 0,0, 0)})
+            tween(Designer['_Primary'].Search.Frame.TextBox,t(0.5),{TextTransparency=1}):Play()
+            Close2:Play()
+            Close:Play()
+            Close.Completed:Once(function ()
+                Designer['_Primary'].Search.Frame.Visible=false;
+            end)
         end
     end)
     function Window.NewTab(...)
