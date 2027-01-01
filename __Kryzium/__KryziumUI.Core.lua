@@ -219,10 +219,10 @@ function Core:MakeWindow(Values)
         Designer['_Primary'].Git.InfoBox.Visible=Boxes
         if Boxes==true then
             Designer['_Primary'].Git.UIShadow.Enabled=true;
-            Designer['_Primary'].Git.UIShadow.BlurRadius=UDim.new(0,0)
-            tween(Designer['_Primary'].Git.UIShadow,t(0.5),{BlurRadius=UDim.new(0,20)}):Play()
+            Designer['_Primary'].Git.UIShadow.Transparency=0
+            tween(Designer['_Primary'].Git.UIShadow,t(0.5),{Transparency=0.5}):Play()
         elseif Boxes==false then
-            tween(Designer['_Primary'].Git.UIShadow,t(0.5),{BlurRadius=UDim.new(0,0)}):Play()
+            tween(Designer['_Primary'].Git.UIShadow,t(0.5),{Transparency=1}):Play()
         end
     end)
     Designer['_Primary'].Info.MouseButton1Click:Connect(function ()
@@ -231,10 +231,10 @@ function Core:MakeWindow(Values)
         Designer['_Primary'].Git.InfoBox.Visible=false
         if Boxes==true then
             Designer['_Primary'].Info.UIShadow.Enabled=true;
-            Designer['_Primary'].Info.UIShadow.BlurRadius=UDim.new(0,0)
-            tween(Designer['_Primary'].Info.UIShadow,t(0.5),{BlurRadius=UDim.new(0,20)}):Play()
+            Designer['_Primary'].Info.UIShadow.Transparency=0
+            tween(Designer['_Primary'].Info.UIShadow,t(0.5),{Transparency=0.5}):Play()
         elseif Boxes==false then
-            tween(Designer['_Primary'].Info.UIShadow,t(0.5),{BlurRadius=UDim.new(0,0)}):Play()
+            tween(Designer['_Primary'].Info.UIShadow,t(0.5),{Transparency=1}):Play()
         end
     end)
     function Window.NewTab(...)
