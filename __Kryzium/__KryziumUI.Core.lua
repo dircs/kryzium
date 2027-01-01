@@ -141,7 +141,7 @@ function Core:MakeWindow(Values)
         local TabName=MainDetails.Parent['TabName'];
         if IsSuccess then
             PlayTween(Main,t(0.4),{BackgroundTransparency=1})
-            PlayTween(Main,t(0.4),{BackgroundTransparency=1})
+            PlayTween(Line,t(0.4),{BackgroundTransparency=1})
             return
         end
         local Color=Color3.fromRGB(255,0,0)--Line.BackgroundColor3
@@ -311,10 +311,6 @@ function Core:MakeWindow(Values)
                 SelectTabEvent:Fire(Tabs[G],false)
                 SelectTabVisual:Fire()
                 ShowTab(MainDetails,true)
-                for i=1, 4 do
-                    MainDetails.Main.BackgroundTransparency=0
-                    task.wait(0.1)
-                end;
             end
             local grid=Tabs[G][1]
             if typeof(grid)=='Instance' and grid:IsA'GuiObject' then
