@@ -151,7 +151,6 @@ function Core:MakeWindow(Values)
         MainAnim:Play()
         TabAnim:Play()
         Chart:Play();
-        PlayTween(Main,t(0.4),{BackgroundTransparency=0})
         MainAnim.Completed:Once(function ()
             TAnim:Play();
         end)
@@ -287,6 +286,7 @@ function Core:MakeWindow(Values)
         
         NewSideBarTab.MouseButton1Click:Connect(function ()
             Active=not Active;
+            PlayTween(MainDetails.Main,t(0.4),{BackgroundTransparency=0})
             if Active==true then
                 SelectedTab=Tabs[G];
                 SelectTabEvent:Fire(Tabs[G])
