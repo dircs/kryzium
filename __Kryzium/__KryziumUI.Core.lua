@@ -135,10 +135,15 @@ function Core:MakeWindow(Values)
         a:Play()
         return a
     end
-    local function ShowTab(MainDetails)
+    local function ShowTab(MainDetails,IsSuccess)
         local Line=MainDetails['Line'];
         local Main=MainDetails['Main'];
         local TabName=MainDetails.Parent['TabName'];
+        if IsSuccess then
+            PlayTween(Main,t(0.4),{BackgroundTransparency=1})
+            PlayTween(Main,t(0.4),{BackgroundTransparency=1})
+            return
+        end
         local Color=Color3.fromRGB(255,0,0)--Line.BackgroundColor3
         local WhiteAnim=tween(Line,t(0.2),{BackgroundColor3=Color3.fromRGB(255,255,255)});
         local BackAnim=tween(Line,t(0.2),{BackgroundColor3=Color});
@@ -176,7 +181,7 @@ function Core:MakeWindow(Values)
         local function Hide()
             for _,v in pairs(Designer['_Primary'].HudUX:GetChildren())do
                 if v:IsA'ScrollingFrame' then
-                    PlayTween(v,t(1),{Position=UDim2.new(1.228,0,0.097,0)})
+                    PlayTween(v,t(0.3),{Position=UDim2.new(1.228,0,0.097,0)})
                 end
             end
             -- for _,v in pairs(Tabs)do
@@ -305,7 +310,7 @@ function Core:MakeWindow(Values)
                 SelectedTab=Tabs[G];
                 SelectTabEvent:Fire(Tabs[G],false)
                 SelectTabVisual:Fire()
-                ShowTab(MainDetails)
+                ShowTab(MainDetails,true)
                 for i=1, 4 do
                     MainDetails.Main.BackgroundTransparency=0
                     task.wait(0.1)
