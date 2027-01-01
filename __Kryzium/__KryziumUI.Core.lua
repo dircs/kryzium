@@ -195,19 +195,46 @@ function Core:MakeWindow(Values)
         end)
     end)
     local CanSearch=false
+    local Boxes=false;
     Designer['_Primary'].Search.MouseButton1Click:Connect(function ()
         CanSearch=not CanSearch
         if CanSearch==true then
             Designer['_Primary'].Search.Frame.Visible=true
             tween(Designer['_Primary'].Search.Frame,t(0.5),{Position=UDim2.new(-20.441, 0,0, 0)}):Play()
             tween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(14.048, 100,1, 0)}):Play()
+            tween(Designer['_Primary'].Search.Frame.TextBox,t(0.5),{TextTransparency=0}):Play()
         else
             local Close,Close2=tween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(-4.95925283, 100, 1, 0)}),tween(Designer['_Primary'].Search.Frame,t(0.5),{Position=UDim2.new(-1.391, 0,0, 0)})
+            tween(Designer['_Primary'].Search.Frame.TextBox,t(0.5),{TextTransparency=1}):Play()
             Close2:Play()
             Close:Play()
             Close.Completed:Once(function ()
                 Designer['_Primary'].Search.Frame.Visible=false;
             end)
+        end
+    end)
+    Designer['_Primary'].Git.MouseButton1Click:Connect(function ()
+        Boxes=not Boxes
+        Designer['_Primary'].Info.InfoBox.Visible=false;
+        Designer['_Primary'].Git.InfoBox.Visible=Boxes
+        if Boxes==true then
+            Designer['_Primary'].Git.UIShadow.Enabled=true;
+            Designer['_Primary'].Git.UIShadow.BlurRadius=UDim.new(0,0)
+            tween(Designer['_Primary'].Git.UIShadow,t(0.5),{BlurRadius=UDim.new(0,20)}):Play()
+        elseif Boxes==false then
+            tween(Designer['_Primary'].Git.UIShadow,t(0.5),{BlurRadius=UDim.new(0,0)}):Play()
+        end
+    end)
+    Designer['_Primary'].Info.MouseButton1Click:Connect(function ()
+        Boxes=not Boxes
+        Designer['_Primary'].Info.InfoBox.Visible=Boxes;
+        Designer['_Primary'].Git.InfoBox.Visible=false
+        if Boxes==true then
+            Designer['_Primary'].Info.UIShadow.Enabled=true;
+            Designer['_Primary'].Info.UIShadow.BlurRadius=UDim.new(0,0)
+            tween(Designer['_Primary'].Info.UIShadow,t(0.5),{BlurRadius=UDim.new(0,20)}):Play()
+        elseif Boxes==false then
+            tween(Designer['_Primary'].Info.UIShadow,t(0.5),{BlurRadius=UDim.new(0,0)}):Play()
         end
     end)
     function Window.NewTab(...)
