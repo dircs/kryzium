@@ -65,7 +65,14 @@ function Core:MakeWindow(Values)
     Designer['_Primary']['_Header'].Frame.HeaderInner.HeaderCornerInner.BottomLeftRadius=UDim.new(0,0)
     Designer['_Primary']['_Header'].Frame.HeaderInner.HeaderCornerInner.BottomRightRadius=UDim.new(0,0)
     local Tabs={}
-    local SelectedTab--Tabs[num] (table): [1]> Instance; [2]> UDim2...
+    --[[
+    NOTE
+    SelectedTab: table
+    SelectedTab[1]: Instance.ClassName >> Frame (ItemGrid (1,2,3...))
+    SelectedTab[2]: UDim2 >> SelectedTab[1].Position
+    SelectedTab[3]: Instance.ClassName >> TextButton (Tab)
+    ]]
+    local SelectedTab
     local Parents={
         [1]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.DesignerConstants'});
         [2]=Make('Folder',{Parent=RobloxFolder,Name='__Kryzium.EventSigners'});
@@ -91,7 +98,6 @@ function Core:MakeWindow(Values)
     local MousePos;
     local FramePos;
     local Frame=Designer['_Primary'];
-    local TWI=t(.09);
     
     Frame['_Header'].InputBegan:Connect(function(Input)
         if Input.UserInputType==Enum.UserInputType.MouseButton1 or Input.UserInputType==Enum.UserInputType.Touch then
@@ -108,7 +114,7 @@ function Core:MakeWindow(Values)
     UserInputService.InputChanged:Connect(function(Input)
         if Drag and(Input.UserInputType==Enum.UserInputType.MouseMovement or Input.UserInputType==Enum.UserInputType.Touch)then
             local Delta=Input.Position-MousePos;
-            tween(Frame,TWI,{
+            tween(Frame,t(0.5,Enum.EasingStyle.Quad),{
                 Position=UDim2.new(
                     FramePos.X.Scale,
                     FramePos.X.Offset+Delta.X,
@@ -118,23 +124,33 @@ function Core:MakeWindow(Values)
             }):Play();
         end
     end)
-    SelectTabVisual.Event:Connect(function (MainDetails)
-        --game:GetService("CoreGui").RobloxFolder["__KryziumUI.Designer"]._Primary._SideBar.ScrollingFrame
+    local Actives={}
+    local PlayTween=function (i,ti,g)
+        if Actives[i] then
+            Actives[i]:Cancel()
+        end
+        local a=tween(i,ti,g);
+        Actives[i]=a
+        a:Play()
+        return a
+    end
+    SelectTabVisual.Event:Connect(function (MainDetails,Switch)
         for _,v in pairs(Designer['_Primary']._SideBar.ScrollingFrame:GetChildren())do
             if v:IsA'TextButton' then
                 local MainDetails=v.MainDetails;
+                local Line,Main,TabName=MainDetails.Line,MainDetails.Main,v.TabName;
+                local TabAnim=tween(TabName,t(0.1),{Position=UDim2.new(0.291, 0,0.1, 0)})
 
-                local Line,Main=MainDetails.Line,MainDetails.Main;
-                local LineTween,MainTween=
-                    tween(Line,t(0.1),{BackgroundTransparency=1}),
-                    tween(Main,t(0.1),{BackgroundTransparency=1});
+                PlayTween(Line,t(0.1),{BackgroundTransparency=1})
+                PlayTween(Main,t(0.1),{BackgroundTransparency=1})
 
-                print(LineTween,MainTween)
-                LineTween:Play();
-                MainTween:Play();
+                TabAnim:Play()
+                TabAnim.Completed:Once(function ()
+                    PlayTween(TabAnim,t(0.1),{Position=UDim2.new(0.241, 0,0.1, 0)})
+                end)
             end
         end
-        if not MainDetails then print('MainDetails') return end;
+        if not Switch then return end
         local Line=MainDetails['Line'];
         local Main=MainDetails['Main'];
 
@@ -260,15 +276,9 @@ function Core:MakeWindow(Values)
         })
         NewSideBarTab.MouseButton1Click:Connect(function ()
             Active=not Active;
-            if not Active then
-                SelectedTab=nil;
-                SelectTabEvent:Fire(nil,true)
-                SelectTabVisual:Fire(nil)
-            else
-                SelectedTab=Tabs[G];
-                SelectTabEvent:Fire(Tabs[G])
-                SelectTabVisual:Fire(MainDetails)
-            end
+            SelectedTab=Tabs[G];
+            SelectTabEvent:Fire(Tabs[G],Active)
+            SelectTabVisual:Fire(MainDetails,Active)
             
             local grid=Tabs[G][1]
             if typeof(grid)=='Instance' and grid:IsA'GuiObject' then
