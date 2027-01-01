@@ -147,6 +147,7 @@ function Core:MakeWindow(Values)
         local TabAnim=tween(TabName,t(0.1),{Position=UDim2.new(0.291, 0,0.1, 0)})
         local TabAnimReverse=tween(TabName,t(0.1),{Position=UDim2.new(0.241, 0,0.1, 0)})
         local MainAnim=tween(Main,t(0.4),{BackgroundTransparency=0});
+        Main.BackgroundTransparency=0
         WhiteAnim:Play();
         MainAnim:Play()
         TabAnim:Play()
@@ -286,7 +287,6 @@ function Core:MakeWindow(Values)
         
         NewSideBarTab.MouseButton1Click:Connect(function ()
             Active=not Active;
-            PlayTween(MainDetails.Main,t(0.4),{BackgroundTransparency=0})
             if Active==true then
                 SelectedTab=Tabs[G];
                 SelectTabEvent:Fire(Tabs[G])
