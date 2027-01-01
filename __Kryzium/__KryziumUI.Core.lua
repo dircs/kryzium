@@ -121,13 +121,14 @@ function Core:MakeWindow(Values)
     SelectTabVisual.Event:Connect(function (MainDetails)
         --game:GetService("CoreGui").RobloxFolder["__KryziumUI.Designer"]._Primary._SideBar.ScrollingFrame
         for _,v in pairs(Designer['_Primary']._SideBar.ScrollingFrame:GetChildren())do
-            if v:IsA'TextLabel' then
+            if v:IsA'TextButton' then
                 local MainDetails=v.MainDetails;
 
                 local Line,Main=MainDetails.Line,MainDetails.Main;
                 local LineTween,MainTween=
                     tween(Line,t(0.1),{BackgroundTransparency=1}),
                     tween(Main,t(0.1),{BackgroundTransparency=1});
+
                 print(LineTween,MainTween)
                 LineTween:Play();
                 MainTween:Play();
