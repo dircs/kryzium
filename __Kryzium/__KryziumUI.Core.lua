@@ -146,7 +146,7 @@ function Core:MakeWindow(Values)
 
                 TabAnim:Play()
                 TabAnim.Completed:Once(function ()
-                    PlayTween(TabAnim,t(0.1),{Position=UDim2.new(0.241, 0,0.1, 0)})
+                    PlayTween(TabName,t(0.1),{Position=UDim2.new(0.241, 0,0.1, 0)})
                 end)
             end
         end
