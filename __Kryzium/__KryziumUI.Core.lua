@@ -196,12 +196,15 @@ function Core:MakeWindow(Values)
     end)
     local CanSearch=false
     Designer['_Primary'].Search.MouseButton1Click:Connect(function ()
-        print('Clicked.')
         if CanSearch==true then
             Designer['_Primary'].Search.Frame.Visible=true
-            PlayTween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(14.048, 100,1, 0)})
+            tween(Designer['_Primary'].Search.Frame,t(0.5),{Position=UDim2.new(-20.441, 0,0, 0)})
+            tween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(14.048, 100,1, 0)}):Play()
         else
-            PlayTween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(-4.95925283, 100, 1, 0)}).Completed:Once(function ()
+            local Close,Close2=tween(Designer['_Primary'].Search.Frame,t(0.5),{Size=UDim2.new(-4.95925283, 100, 1, 0)}),tween(Designer['_Primary'].Search.Frame,t(0.5),{Position=UDim2.new(-1.391, 0,0, 0)})
+            Close2:Play()
+            Close:Play()
+            Close.Completed:Once(function ()
                 Designer['_Primary'].Search.Frame.Visible=false;
             end)
         end
