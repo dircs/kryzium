@@ -114,7 +114,7 @@ function Core:MakeWindow(Values)
     UserInputService.InputChanged:Connect(function(Input)
         if Drag and(Input.UserInputType==Enum.UserInputType.MouseMovement or Input.UserInputType==Enum.UserInputType.Touch)then
             local Delta=Input.Position-MousePos;
-            tween(Frame,t(0.9,Enum.EasingStyle.Quad),{
+            tween(Frame,t(0.2,Enum.EasingStyle.Quad),{
                 Position=UDim2.new(
                     FramePos.X.Scale,
                     FramePos.X.Offset+Delta.X,
@@ -134,53 +134,115 @@ function Core:MakeWindow(Values)
         a:Play()
         return a
     end
-    SelectTabVisual.Event:Connect(function (MainDetails,Switch)
-        for _,v in pairs(Designer['_Primary']._SideBar.ScrollingFrame:GetChildren())do
-            if v:IsA'TextButton' then
-                local MainDetails=v.MainDetails;
-                local Line,Main,TabName=MainDetails.Line,MainDetails.Main,v.TabName;
-                local TabAnim=tween(TabName,t(0.1),{Position=UDim2.new(0.291, 0,0.1, 0)})
+    local selectionToken = 0
 
-                PlayTween(Line,t(0.1),{BackgroundTransparency=1})
-                PlayTween(Main,t(0.1),{BackgroundTransparency=1})
+    SelectTabVisual.Event:Connect(function(MainDetails, Switch)
+        selectionToken = selectionToken +1
+        local currentToken = selectionToken
+        local activeTabButton = MainDetails and MainDetails.Parent
 
-                TabAnim:Play()
-                TabAnim.Completed:Once(function ()
-                    PlayTween(TabName,t(0.1),{Position=UDim2.new(0.241, 0,0.1, 0)})
-                end)
+        for _, v in pairs(Designer["_Primary"]._SideBar.ScrollingFrame:GetChildren()) do
+            if v:IsA("TextButton") and v ~= activeTabButton then
+                local details = v:FindFirstChild("MainDetails")
+                if details then
+                    local Line, Main, TabName = details.Line, details.Main, v.TabName
+                    local TabAnim = tween(TabName, t(0.1), { Position = UDim2.new(0.291, 0, 0.1, 0) })
+
+                    PlayTween(Line, t(0.1), { BackgroundTransparency = 1 })
+                    PlayTween(Main, t(0.1), { BackgroundTransparency = 1 })
+
+                    TabAnim:Play()
+                    TabAnim.Completed:Once(function()
+                        if currentToken ~= selectionToken then
+                            return
+                        end
+                        PlayTween(TabName, t(0.1), { Position = UDim2.new(0.241, 0, 0.1, 0) })
+                    end)
+                end
             end
         end
-        if not Switch then return end
-        local Line=MainDetails['Line'];
-        local Main=MainDetails['Main'];
 
-        local TabName=MainDetails.Parent['TabName'];
+        if not Switch or not MainDetails then
+            return
+        end
 
-        local Color=Color3.fromRGB(255,0,0)--Line.BackgroundColor3
-        local WhiteAnim=tween(Line,t(0.2),{BackgroundColor3=Color3.fromRGB(255,255,255)});
-        local BackAnim=tween(Line,t(0.2),{BackgroundColor3=Color});
-        local TAnim=tween(Line,t(0.4),{BackgroundTransparency=0});
+        local Line = MainDetails["Line"]
+        local Main = MainDetails["Main"]
+        local TabName = MainDetails.Parent["TabName"]
 
-        local Chart=tween(MainDetails.Parent['TabName'],t(0.1),{TextColor3=Color3.fromRGB(255,255,255)})
-        local NormalColorChart=tween(MainDetails.Parent['TabName'],t(0.1),{TextColor3=Color3.fromRGB(148, 163, 184)})
+        local Color = Color3.fromRGB(255, 0, 0) -- Line.BackgroundColor3
+        local WhiteAnim = tween(Line, t(0.2), { BackgroundColor3 = Color3.fromRGB(255, 255, 255) })
+        local BackAnim = tween(Line, t(0.2), { BackgroundColor3 = Color })
+        local TAnim = tween(Line, t(0.4), { BackgroundTransparency = 0 })
 
-        local TabAnim=tween(TabName,t(0.1),{Position=UDim2.new(0.291, 0,0.1, 0)})
-        local TabAnimReverse=tween(TabName,t(0.1),{Position=UDim2.new(0.241, 0,0.1, 0)})
+        local Chart = tween(MainDetails.Parent["TabName"], t(0.1), { TextColor3 = Color3.fromRGB(255, 255, 255) })
+        local NormalColorChart = tween(MainDetails.Parent["TabName"], t(0.1), { TextColor3 = Color3.fromRGB(148, 163, 184) })
 
-        local MainAnim=tween(Main,t(0.4),{BackgroundTransparency=0});
-        WhiteAnim:Play();
+        local TabAnim = tween(TabName, t(0.1), { Position = UDim2.new(0.291, 0, 0.1, 0) })
+        local TabAnimReverse = tween(TabName, t(0.1), { Position = UDim2.new(0.241, 0, 0.1, 0) })
+
+        local MainAnim = tween(Main, t(0.4), { BackgroundTransparency = 0 })
+        WhiteAnim:Play()
         MainAnim:Play()
         TabAnim:Play()
-        Chart:Play();
-        MainAnim.Completed:Once(function ()
-            TAnim:Play();
+        Chart:Play()
+
+        MainAnim.Completed:Once(function()
+            if currentToken ~= selectionToken then
+                return
+            end
+            TAnim:Play()
         end)
-        WhiteAnim.Completed:Once(function ()
-            TabAnimReverse:Play();
+
+        WhiteAnim.Completed:Once(function()
+            if currentToken ~= selectionToken then
+                return
+            end
+            TabAnimReverse:Play()
             BackAnim:Play()
             NormalColorChart:Play()
         end)
     end)
+    -- SelectTabVisual.Event:Connect(function (MainDetails,Switch)
+    --     for _,v in pairs(Designer['_Primary']._SideBar.ScrollingFrame:GetChildren())do
+    --         if v:IsA'TextButton' then
+    --             local MainDetails=v.MainDetails;
+    --             local Line,Main,TabName=MainDetails.Line,MainDetails.Main,v.TabName;
+    --             local TabAnim=tween(TabName,t(0.1),{Position=UDim2.new(0.291, 0,0.1, 0)})
+    --             PlayTween(Line,t(0.1),{BackgroundTransparency=1})
+    --             PlayTween(Main,t(0.1),{BackgroundTransparency=1})
+    --             TabAnim:Play()
+    --             TabAnim.Completed:Once(function ()
+    --                 PlayTween(TabName,t(0.1),{Position=UDim2.new(0.241, 0,0.1, 0)})
+    --             end)
+    --         end
+    --     end
+    --     if not Switch then return end
+    --     local Line=MainDetails['Line'];
+    --     local Main=MainDetails['Main'];
+    --     local TabName=MainDetails.Parent['TabName'];
+    --     local Color=Color3.fromRGB(255,0,0)--Line.BackgroundColor3
+    --     local WhiteAnim=tween(Line,t(0.2),{BackgroundColor3=Color3.fromRGB(255,255,255)});
+    --     local BackAnim=tween(Line,t(0.2),{BackgroundColor3=Color});
+    --     local TAnim=tween(Line,t(0.4),{BackgroundTransparency=0});
+    --     local Chart=tween(MainDetails.Parent['TabName'],t(0.1),{TextColor3=Color3.fromRGB(255,255,255)})
+    --     local NormalColorChart=tween(MainDetails.Parent['TabName'],t(0.1),{TextColor3=Color3.fromRGB(148, 163, 184)})
+    --     local TabAnim=tween(TabName,t(0.1),{Position=UDim2.new(0.291, 0,0.1, 0)})
+    --     local TabAnimReverse=tween(TabName,t(0.1),{Position=UDim2.new(0.241, 0,0.1, 0)})
+    --     local MainAnim=tween(Main,t(0.4),{BackgroundTransparency=0});
+    --     WhiteAnim:Play();
+    --     MainAnim:Play()
+    --     TabAnim:Play()
+    --     Chart:Play();
+    --     MainAnim.Completed:Once(function ()
+    --         TAnim:Play();
+    --     end)
+    --     WhiteAnim.Completed:Once(function ()
+    --         TabAnimReverse:Play();
+    --         BackAnim:Play()
+    --         NormalColorChart:Play()
+    --     end)
+    -- end)
     SelectTabEvent.Event:Connect(function (TabTable,secondary)
         --1.228, 0,0.097, 0
         local function Hide()
