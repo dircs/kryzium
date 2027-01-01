@@ -142,8 +142,10 @@ function Core:MakeWindow(Values)
         if IsSuccess then
             PlayTween(Main,t(0.4),{BackgroundTransparency=1})
             PlayTween(Line,t(0.4),{BackgroundTransparency=1})
+            PlayTween(Designer['_Primary'].HudUX.NoTabs,t(0.4),{Position=UDim2.new(0.494, 0,0.541, 0)})
             return
         end
+        PlayTween(Designer['_Primary'].HudUX.NoTabs,t(0.4),{Position=UDim2.new(1.494, 0,0.541, 0)})
         local Color=Color3.fromRGB(255,0,0)--Line.BackgroundColor3
         local WhiteAnim=tween(Line,t(0.2),{BackgroundColor3=Color3.fromRGB(255,255,255)});
         local BackAnim=tween(Line,t(0.2),{BackgroundColor3=Color});
@@ -195,7 +197,6 @@ function Core:MakeWindow(Values)
         end
         if not secondary then
             Hide()
-            Designer['_Primary'].HudUX.NoTabs.Position=UDim2.new(0.494, 0,0.541, 0)
             return
         end
         TabTable[1].Visible=true
@@ -311,6 +312,7 @@ function Core:MakeWindow(Values)
                 SelectTabEvent:Fire(Tabs[G],false)
                 SelectTabVisual:Fire()
                 ShowTab(MainDetails,true)
+                Designer['_Primary'].HudUX.NoTabs.Position=UDim2.new(0.494, 0,0.541, 0)
             end
             local grid=Tabs[G][1]
             if typeof(grid)=='Instance' and grid:IsA'GuiObject' then
