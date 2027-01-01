@@ -140,12 +140,10 @@ function Core:MakeWindow(Values)
         local Main=MainDetails['Main'];
         local TabName=MainDetails.Parent['TabName'];
         if IsSuccess then
-            PlayTween(Main,t(0.4),{BackgroundTransparency=1})
-            PlayTween(Line,t(0.4),{BackgroundTransparency=1})
-            PlayTween(Designer['_Primary'].HudUX.NoTabs,t(0.4),{Position=UDim2.new(0.494, 0,0.541, 0)})
+            PlayTween(Main,t(0.4),{BackgroundTransparency=1});
+            PlayTween(Line,t(0.4),{BackgroundTransparency=1});
             return
         end
-        PlayTween(Designer['_Primary'].HudUX.NoTabs,t(0.4),{Position=UDim2.new(1.494, 0,0.541, 0)})
         local Color=Color3.fromRGB(255,0,0)--Line.BackgroundColor3
         local WhiteAnim=tween(Line,t(0.2),{BackgroundColor3=Color3.fromRGB(255,255,255)});
         local BackAnim=tween(Line,t(0.2),{BackgroundColor3=Color});
@@ -303,6 +301,7 @@ function Core:MakeWindow(Values)
                 SelectTabEvent:Fire(Tabs[G],true)
                 SelectTabVisual:Fire()
                 ShowTab(MainDetails)
+                Designer['_Primary'].HudUX.NoTabs.Position=UDim2.new(1.494, 0,0.541, 0)
                 for i=1, 4 do
                     MainDetails.Main.BackgroundTransparency=0
                     task.wait(0.1)
