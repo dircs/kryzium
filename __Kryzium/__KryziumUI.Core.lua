@@ -134,115 +134,42 @@ function Core:MakeWindow(Values)
         a:Play()
         return a
     end
-    local selectionToken = 0
-
-    SelectTabVisual.Event:Connect(function(MainDetails, Switch)
-        selectionToken = selectionToken +1
-        local currentToken = selectionToken
-        local activeTabButton = MainDetails and MainDetails.Parent
-
-        for _, v in pairs(Designer["_Primary"]._SideBar.ScrollingFrame:GetChildren()) do
-            if v:IsA("TextButton") and v ~= activeTabButton then
-                local details = v:FindFirstChild("MainDetails")
-                if details then
-                    local Line, Main, TabName = details.Line, details.Main, v.TabName
-                    local TabAnim = tween(TabName, t(0.1), { Position = UDim2.new(0.291, 0, 0.1, 0) })
-
-                    PlayTween(Line, t(0.1), { BackgroundTransparency = 1 })
-                    PlayTween(Main, t(0.1), { BackgroundTransparency = 1 })
-
-                    TabAnim:Play()
-                    TabAnim.Completed:Once(function()
-                        if currentToken ~= selectionToken then
-                            return
-                        end
-                        PlayTween(TabName, t(0.1), { Position = UDim2.new(0.241, 0, 0.1, 0) })
-                    end)
-                end
-            end
-        end
-
-        if not Switch or not MainDetails then
-            return
-        end
-
-        local Line = MainDetails["Line"]
-        local Main = MainDetails["Main"]
-        local TabName = MainDetails.Parent["TabName"]
-
-        local Color = Color3.fromRGB(255, 0, 0) -- Line.BackgroundColor3
-        local WhiteAnim = tween(Line, t(0.2), { BackgroundColor3 = Color3.fromRGB(255, 255, 255) })
-        local BackAnim = tween(Line, t(0.2), { BackgroundColor3 = Color })
-        local TAnim = tween(Line, t(0.4), { BackgroundTransparency = 0 })
-
-        local Chart = tween(MainDetails.Parent["TabName"], t(0.1), { TextColor3 = Color3.fromRGB(255, 255, 255) })
-        local NormalColorChart = tween(MainDetails.Parent["TabName"], t(0.1), { TextColor3 = Color3.fromRGB(148, 163, 184) })
-
-        local TabAnim = tween(TabName, t(0.1), { Position = UDim2.new(0.291, 0, 0.1, 0) })
-        local TabAnimReverse = tween(TabName, t(0.1), { Position = UDim2.new(0.241, 0, 0.1, 0) })
-
-        local MainAnim = tween(Main, t(0.4), { BackgroundTransparency = 0 })
-        WhiteAnim:Play()
+    local function ShowTab(MainDetails)
+        local Line=MainDetails['Line'];
+        local Main=MainDetails['Main'];
+        local TabName=MainDetails.Parent['TabName'];
+        local Color=Color3.fromRGB(255,0,0)--Line.BackgroundColor3
+        local WhiteAnim=tween(Line,t(0.2),{BackgroundColor3=Color3.fromRGB(255,255,255)});
+        local BackAnim=tween(Line,t(0.2),{BackgroundColor3=Color});
+        local TAnim=tween(Line,t(0.4),{BackgroundTransparency=0});
+        local Chart=tween(MainDetails.Parent['TabName'],t(0.1),{TextColor3=Color3.fromRGB(255,255,255)})
+        local NormalColorChart=tween(MainDetails.Parent['TabName'],t(0.1),{TextColor3=Color3.fromRGB(148, 163, 184)})
+        local TabAnim=tween(TabName,t(0.1),{Position=UDim2.new(0.291, 0,0.1, 0)})
+        local TabAnimReverse=tween(TabName,t(0.1),{Position=UDim2.new(0.241, 0,0.1, 0)})
+        local MainAnim=tween(Main,t(0.4),{BackgroundTransparency=0});
+        WhiteAnim:Play();
         MainAnim:Play()
         TabAnim:Play()
-        Chart:Play()
-
-        MainAnim.Completed:Once(function()
-            if currentToken ~= selectionToken then
-                return
-            end
-            TAnim:Play()
+        Chart:Play();
+        MainAnim.Completed:Once(function ()
+            TAnim:Play();
         end)
-
-        WhiteAnim.Completed:Once(function()
-            if currentToken ~= selectionToken then
-                return
-            end
-            TabAnimReverse:Play()
+        WhiteAnim.Completed:Once(function ()
+            TabAnimReverse:Play();
             BackAnim:Play()
             NormalColorChart:Play()
-        end)
+        end)        
+    end
+    SelectTabVisual.Event:Connect(function (MainDetails)
+        for _,v in pairs(Designer['_Primary']._SideBar.ScrollingFrame:GetChildren())do
+            if v:IsA'TextButton' then
+                local MainDetails=v.MainDetails;
+                local Line,Main,TabName=MainDetails.Line,MainDetails.Main,v.TabName;
+                PlayTween(Line,t(0.1),{BackgroundTransparency=1})
+                PlayTween(Main,t(0.1),{BackgroundTransparency=1})
+            end
+        end
     end)
-    -- SelectTabVisual.Event:Connect(function (MainDetails,Switch)
-    --     for _,v in pairs(Designer['_Primary']._SideBar.ScrollingFrame:GetChildren())do
-    --         if v:IsA'TextButton' then
-    --             local MainDetails=v.MainDetails;
-    --             local Line,Main,TabName=MainDetails.Line,MainDetails.Main,v.TabName;
-    --             local TabAnim=tween(TabName,t(0.1),{Position=UDim2.new(0.291, 0,0.1, 0)})
-    --             PlayTween(Line,t(0.1),{BackgroundTransparency=1})
-    --             PlayTween(Main,t(0.1),{BackgroundTransparency=1})
-    --             TabAnim:Play()
-    --             TabAnim.Completed:Once(function ()
-    --                 PlayTween(TabName,t(0.1),{Position=UDim2.new(0.241, 0,0.1, 0)})
-    --             end)
-    --         end
-    --     end
-    --     if not Switch then return end
-    --     local Line=MainDetails['Line'];
-    --     local Main=MainDetails['Main'];
-    --     local TabName=MainDetails.Parent['TabName'];
-    --     local Color=Color3.fromRGB(255,0,0)--Line.BackgroundColor3
-    --     local WhiteAnim=tween(Line,t(0.2),{BackgroundColor3=Color3.fromRGB(255,255,255)});
-    --     local BackAnim=tween(Line,t(0.2),{BackgroundColor3=Color});
-    --     local TAnim=tween(Line,t(0.4),{BackgroundTransparency=0});
-    --     local Chart=tween(MainDetails.Parent['TabName'],t(0.1),{TextColor3=Color3.fromRGB(255,255,255)})
-    --     local NormalColorChart=tween(MainDetails.Parent['TabName'],t(0.1),{TextColor3=Color3.fromRGB(148, 163, 184)})
-    --     local TabAnim=tween(TabName,t(0.1),{Position=UDim2.new(0.291, 0,0.1, 0)})
-    --     local TabAnimReverse=tween(TabName,t(0.1),{Position=UDim2.new(0.241, 0,0.1, 0)})
-    --     local MainAnim=tween(Main,t(0.4),{BackgroundTransparency=0});
-    --     WhiteAnim:Play();
-    --     MainAnim:Play()
-    --     TabAnim:Play()
-    --     Chart:Play();
-    --     MainAnim.Completed:Once(function ()
-    --         TAnim:Play();
-    --     end)
-    --     WhiteAnim.Completed:Once(function ()
-    --         TabAnimReverse:Play();
-    --         BackAnim:Play()
-    --         NormalColorChart:Play()
-    --     end)
-    -- end)
     SelectTabEvent.Event:Connect(function (TabTable,secondary)
         --1.228, 0,0.097, 0
         local function Hide()
@@ -267,8 +194,10 @@ function Core:MakeWindow(Values)
             Anim:Play();
         end)
     end)
-    function Window.NewTab(V1)
-        assert(type(V1)=='table','Window.NewTab() promise error: Generic reason. Make sure you use NewTab({...}) to define the properties')
+    function Window.NewTab(...)
+        local packed={...}
+        if getn(packed)==0 then return end
+        assert(type(packed[1])=='table','Window.NewTab() promise error: Generic reason. Make sure you use NewTab({...}) to define the properties')
         local NewTab={}
         local G=table.getn(Tabs)+1
         local Active=false;
@@ -279,69 +208,27 @@ function Core:MakeWindow(Values)
             })
         };
         Tabs[G][2]=Tabs[G][1].Position
-        local NewSideBarTab=Make('TextButton',{
-            Name='Tab';
-            BackgroundTransparency=1;
-            Size=UDim2.new(0, 200,0, 50);
-            TextTransparency=1
-        })
-        local MainDetails=Make('Frame',{
-            Name='MainDetails';
-            Size=UDim2.new(1,0,1,0);
-            BackgroundTransparency=1;
-            Parent=NewSideBarTab;
-        })
-        local Line=Make('Frame',{
-            Name='Line';
-            Size=UDim2.new(0.1,0,1,0);
-            BackgroundColor3=Color3.fromRGB(255,0,0);
-            BackgroundTransparency=1;
-            Parent=MainDetails;
-            ZIndex=-1
-        })
-        local Main=Make('Frame',{
-            Name='Main';
-            Position=UDim2.new(0.02, 0,0, 0);
-            Size=UDim2.new(0.97, 0,1, 0);
-            BackgroundColor3=Color3.fromRGB(25, 12, 12);
-            BackgroundTransparency=1;
-            Parent=MainDetails;
-        })
-        local RadiusLine=Make('UICorner',{
-            CornerRadius=UDim.new(0,5);
-            Parent=Line
-        })
-        local RadiusMain=Make('UICorner',{
-            CornerRadius=UDim.new(0,5);
-            Parent=Main
-        })
-        local TabName=Make('TextLabel',{
-            Name='TabName';
-            Position=UDim2.new(0.241, 0,0.1, 0);
-            FontFace=Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal);
-            Text='Normal';
-            TextColor3=Color3.fromRGB(148, 163, 184);
-            TextScaled=true;
-            Size=UDim2.new(0.759, 0,0.8, 0);
-            BackgroundTransparency=1;
-            Parent=NewSideBarTab;
-        })
-        local Icon=Make('ImageLabel',{
-            Name='Icon';
-            ImageColor3=Color3.fromRGB(148, 163, 184);
-            BackgroundTransparency=1;
-            Image='rbxassetid://90772598877161';
-            ResampleMode=Enum.ResamplerMode.Pixelated;
-            Position=UDim2.new(0.017, 0,0.167, 0);
-            Size=UDim2.new(0.172, 0,0.667, 0);
-            Parent=NewSideBarTab;
-        })
+        local NewSideBarTab=Make('TextButton',{Name='Tab';BackgroundTransparency=1;Size=UDim2.new(0, 200,0, 50);TextTransparency=1})
+        local MainDetails=Make('Frame',{Name='MainDetails';Size=UDim2.new(1,0,1,0);BackgroundTransparency=1;Parent=NewSideBarTab;})
+        local Line=Make('Frame',{Name='Line';Size=UDim2.new(0.1,0,1,0);BackgroundColor3=Color3.fromRGB(255,0,0);BackgroundTransparency=1;Parent=MainDetails;ZIndex=-1})
+        local Main=Make('Frame',{Name='Main';Position=UDim2.new(0.02, 0,0, 0);Size=UDim2.new(0.97, 0,1, 0);BackgroundColor3=Color3.fromRGB(25, 12, 12);BackgroundTransparency=1;Parent=MainDetails;})
+        local RadiusLine=Make('UICorner',{CornerRadius=UDim.new(0,5);Parent=Line})
+        local RadiusMain=Make('UICorner',{CornerRadius=UDim.new(0,5);Parent=Main})
+        local TabName=Make('TextLabel',{Name='TabName';Position=UDim2.new(0.241, 0,0.1, 0);FontFace=Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal);Text='Normal';TextColor3=Color3.fromRGB(148, 163, 184);TextScaled=true;Size=UDim2.new(0.759, 0,0.8, 0);BackgroundTransparency=1;Parent=NewSideBarTab;})
+        local Icon=Make('ImageLabel',{Name='Icon';ImageColor3=Color3.fromRGB(148, 163, 184);BackgroundTransparency=1;Image='rbxassetid://90772598877161';ResampleMode=Enum.ResamplerMode.Pixelated;Position=UDim2.new(0.017, 0,0.167, 0);Size=UDim2.new(0.172, 0,0.667, 0);Parent=NewSideBarTab;})
         NewSideBarTab.MouseButton1Click:Connect(function ()
             Active=not Active;
-            SelectedTab=Tabs[G];
-            SelectTabEvent:Fire(Tabs[G],Active)
-            SelectTabVisual:Fire(MainDetails,Active)
-            
+            if Active==true then
+                SelectedTab=Tabs[G];
+                SelectTabEvent:Fire(Tabs[G])
+                SelectTabVisual:Fire(MainDetails)
+                ShowTab(MainDetails)
+            elseif Active==false then
+                SelectedTab=Tabs[G];
+                SelectTabEvent:Fire(Tabs[G])
+                SelectTabVisual:Fire(nil)
+                ShowTab(MainDetails)
+            end
             local grid=Tabs[G][1]
             if typeof(grid)=='Instance' and grid:IsA'GuiObject' then
                 pcall(function (...)
