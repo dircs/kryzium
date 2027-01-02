@@ -54,8 +54,8 @@ function Core:MakeWindow(Values)
     assert(type(Values)=='table','First argument for MakeWindow expects a table for definition of its special properties')
     
     local Window={}
-    local Designer=loadstring(game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.Designer.lua')()
-    local Constants=loadstring(game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/__Kryzium/__KryziumUI.DesignerConstants.lua')();
+    local Designer=loadstring(game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/KryziumV2/__Kryzium/__KryziumUI.Designer.lua')()
+    local Constants=loadstring(game:HttpGet'https://raw.githubusercontent.com/dircs/kryzium/refs/heads/main/KryziumV2/__Kryzium/__KryziumUI.DesignerConstants.lua')();
     local RobloxFolder=Make('Folder',{
         Name='RobloxFolder',
         Parent=CoreGui
