@@ -11,6 +11,8 @@ local Instance=Instance
 local game=game;
 local task=task
 local loadstring=loadstring
+local string=string;
+local len=string.len
 local g=function(x) return game:GetService(x) end
 local t=function(...)return TweenInfo.new(...) end;
 local tween=function(...)return g'TweenService':Create(...)end;
@@ -276,6 +278,7 @@ function Core:MakeWindow(Values)
         if getn(packed)==0 then return end
         assert(type(packed[1])=='table','Window.NewTab() promise error: Generic reason. Make sure you use NewTab({...}) to define the properties')
         local NewTab={}
+        local _ObjectSettings=packed[1]
         local G=getn(Tabs)+1
         local Active=false;
         Tabs[G] = {
@@ -291,9 +294,24 @@ function Core:MakeWindow(Values)
         local Main=Make('Frame',{Name='Main';Position=UDim2.new(0.02, 0,0, 0);Size=UDim2.new(0.97, 0,1, 0);BackgroundColor3=Color3.fromRGB(25, 12, 12);BackgroundTransparency=1;Parent=MainDetails;})
         local RadiusLine=Make('UICorner',{CornerRadius=UDim.new(0,5);Parent=Line})
         local RadiusMain=Make('UICorner',{CornerRadius=UDim.new(0,5);Parent=Main})
-        local TabName=Make('TextLabel',{Name='TabName';Position=UDim2.new(0.241, 0,0.1, 0);FontFace=Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal);Text='Normal';TextColor3=Color3.fromRGB(148, 163, 184);TextScaled=true;Size=UDim2.new(0.759, 0,0.8, 0);BackgroundTransparency=1;Parent=NewSideBarTab;})
+        local TabName=Make('TextLabel',{Name='TabName';Position=UDim2.new(0.241, 0,0.1, 0);FontFace=Font.new("rbxasset://fonts/families/Ubuntu.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal);Text='New Tab';TextColor3=Color3.fromRGB(148, 163, 184);TextScaled=true;Size=UDim2.new(0.759, 0,0.8, 0);BackgroundTransparency=1;Parent=NewSideBarTab;})
         local Icon=Make('ImageLabel',{Name='Icon';ImageColor3=Color3.fromRGB(148, 163, 184);BackgroundTransparency=1;Image='rbxassetid://90772598877161';ResampleMode=Enum.ResamplerMode.Pixelated;Position=UDim2.new(0.017, 0,0.167, 0);Size=UDim2.new(0.172, 0,0.667, 0);Parent=NewSideBarTab;})
-        
+        local StringTitle
+        if _ObjectSettings.Title then
+            assert(type(_ObjectSettings.Title)=='string' or type(_ObjectSettings.Title)=='number','Unable to cast Title to string for tab #'..G)
+            local ConvertedStr=tostring(_ObjectSettings.Title)
+            local Title
+            if len(ConvertedStr)>7 then
+                Title=string.sub(ConvertedStr,1,7)
+            else
+                Title=ConvertedStr
+            end
+            StringTitle=ConvertedStr
+            Title=Title..'...';
+        end
+        if _ObjectSettings.Image then
+            warn('Unavailable operation')
+        end
         NewSideBarTab.MouseButton1Click:Connect(function ()
             Active=not Active;
             if Active==true then
@@ -301,7 +319,13 @@ function Core:MakeWindow(Values)
                 SelectTabEvent:Fire(Tabs[G],true)
                 SelectTabVisual:Fire()
                 ShowTab(MainDetails)
-                Designer['_Primary'].HudUX.NoTabs.Position=UDim2.new(1.494, 0,0.541, 0)
+                for _,v in pairs(Designer['_Primary'].HudUX:GetChildren())do
+                    if v:IsA'ScrollingFrame' then
+                        if getn(v.Frame:GetChildren())~=0 then
+                            Designer['_Primary'].HudUX.NoTabs.Position=UDim2.new(1.494, 0,0.541, 0)
+                        end;
+                    end
+                end
                 for i=1, 4 do
                     MainDetails.Main.BackgroundTransparency=0
                     task.wait(0.1)
